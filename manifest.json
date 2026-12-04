@@ -1,6 +1,6 @@
 {
-  "name": "여정 - 여행 계획 & 트래블 월렛",
-  "short_name": "여정",
+  "name": "여행 계획 & 트래블 월렛",
+  "short_name": "TRAVEL",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
