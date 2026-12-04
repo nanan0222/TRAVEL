@@ -1,0 +1,3597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="여정">
+  <link rel="icon" type="image/png" href="icon_travel.png">
+  <link rel="shortcut icon" type="image/png" href="icon_travel.png">
+  <link rel="apple-touch-icon" href="icon_travel.png">
+  <link rel="manifest" href="manifest.json">
+  <title>여정 (Yeojeong) - 여행 계획 & 트래블 월렛</title>
+  <style>
+    /* ==========================================================================
+       1. 6가지 과감한 플랫 솔리드 테마 (그라데이션 완전 제거)
+       ========================================================================== */
+    :root {
+      /* 1. 코발트 블루 (기본) */
+      --accent: #1D4ED8;
+      --accent-dark: #1E3A8A;
+      --accent-soft: #DBEAFE;
+      --bg-page: #EFF6FF;
+      --bg-outer: #E2E8F0;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #E2E8F0;
+      --border-tint: #BFDBFE;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-light: #94A3B8;
+      --header-bg: #1D4ED8;
+      --banner-bg: #1D4ED8;
+      --badge-bg: #DBEAFE;
+      --badge-text: #1D4ED8;
+
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+
+      --header-h: 96px;
+      --nav-h: 66px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    [data-theme="emerald"] {
+      --accent: #047857;
+      --accent-dark: #064E3B;
+      --accent-soft: #D1FAE5;
+      --bg-page: #ECFDF5;
+      --bg-outer: #D1FAE5;
+      --border-tint: #A7F3D0;
+      --header-bg: #047857;
+      --banner-bg: #047857;
+      --badge-bg: #D1FAE5;
+      --badge-text: #047857;
+    }
+
+    [data-theme="coral"] {
+      --accent: #EA580C;
+      --accent-dark: #9A3412;
+      --accent-soft: #FFEDD5;
+      --bg-page: #FFF7ED;
+      --bg-outer: #FFEDD5;
+      --border-tint: #FED7AA;
+      --header-bg: #EA580C;
+      --banner-bg: #EA580C;
+      --badge-bg: #FFEDD5;
+      --badge-text: #C2410C;
+    }
+
+    [data-theme="magenta"] {
+      --accent: #BE185D;
+      --accent-dark: #831843;
+      --accent-soft: #FCE7F3;
+      --bg-page: #FDF2F8;
+      --bg-outer: #FCE7F3;
+      --border-tint: #FBCFE8;
+      --header-bg: #BE185D;
+      --banner-bg: #BE185D;
+      --badge-bg: #FCE7F3;
+      --badge-text: #BE185D;
+    }
+
+    [data-theme="gold"] {
+      --accent: #CA8A04;
+      --accent-dark: #854D0E;
+      --accent-soft: #FEF9C3;
+      --bg-page: #FEFCE8;
+      --bg-outer: #FEF3C7;
+      --border-tint: #FDE68A;
+      --header-bg: #CA8A04;
+      --banner-bg: #CA8A04;
+      --badge-bg: #FEF9C3;
+      --badge-text: #854D0E;
+    }
+
+    [data-theme="midnight"] {
+      --accent: #D97706;
+      --accent-dark: #0F172A;
+      --accent-soft: #FEF3C7;
+      --bg-page: #F8FAFC;
+      --bg-outer: #E2E8F0;
+      --border-tint: #CBD5E1;
+      --header-bg: #1E293B;
+      --banner-bg: #1E293B;
+      --badge-bg: #FEF3C7;
+      --badge-text: #B45309;
+    }
+
+    /* ==========================================================================
+       2. 리셋 & 모바일 우선 컨테이너
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      position: relative;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+      padding-top: var(--header-h);
+      padding-bottom: calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+    }
+
+    .app-shell.home-mode {
+      padding-top: 0;
+    }
+
+    .app-shell.home-mode .app-header {
+      display: none;
+    }
+
+    /* ==========================================================================
+       3. 상단 고정 헤더 (플랫 솔리드)
+       ========================================================================== */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: var(--header-h);
+      background-color: var(--header-bg);
+      color: #FFFFFF;
+      z-index: 40;
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .trip-selector-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      max-width: 74%;
+      text-align: left;
+    }
+
+    .trip-selector-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dday-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .header-budget {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .header-budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .header-budget-row strong {
+      color: #FFFFFF;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: rgba(255, 255, 255, 0.26);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .header-progress-fill {
+      height: 100%;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-full);
+      transition: width 0.25s ease;
+    }
+
+    .header-progress-fill.over {
+      background-color: #FCA5A5;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.over {
+      background-color: var(--danger);
+    }
+
+    /* ==========================================================================
+       4. 하단 고정 5탭 내비게이션
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      background-color: var(--surface);
+      border-top: 1px solid var(--border-tint);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      z-index: 40;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-light);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--badge-text);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ==========================================================================
+       5. 공통 컴포넌트
+       ========================================================================== */
+    .main-content {
+      padding: 16px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--badge-text);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: var(--accent-soft);
+      color: var(--badge-text);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-tint);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-tint);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .badge-sync {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 38px 20px;
+      color: var(--text-muted);
+      background-color: var(--surface);
+      border: 1.5px dashed var(--border-tint);
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+    }
+
+    .empty-state p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .fab {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));
+      right: max(16px, calc(50% - 240px + 16px));
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-full);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+    }
+
+    /* ==========================================================================
+       6. 탭 1: 홈 (표지 & 대시보드)
+       ========================================================================== */
+    .hero-cover {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 240px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      background-color: var(--accent-dark);
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+
+    .hero-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.5);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-top, .hero-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-dest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      background-color: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-glass-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      background-color: rgba(15, 23, 42, 0.52);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-dday {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 4px;
+    }
+
+    .hero-dates {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 4px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-soft);
+      color: var(--badge-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-icon-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .dash-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .dash-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .dash-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--badge-text);
+    }
+
+    .dash-card-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .collection-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .collection-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .collection-card {
+      flex-shrink: 0;
+      width: 156px;
+      height: 100px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #FFFFFF;
+      background-color: var(--accent-dark);
+      background-size: cover;
+      background-position: center;
+      border: 2.5px solid transparent;
+      text-align: left;
+    }
+
+    .collection-card.active {
+      border-color: var(--accent);
+    }
+
+    .collection-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.5);
+      z-index: 1;
+    }
+
+    .collection-card-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .collection-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .collection-card-date {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .collection-add-card {
+      flex-shrink: 0;
+      width: 110px;
+      height: 100px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--badge-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cover-preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cover-preset-btn {
+      height: 86px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2.5px solid var(--border);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 10px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      text-align: left;
+    }
+
+    .cover-preset-btn.active {
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       7. 탭 2: 일정 (타임라인)
+       ========================================================================== */
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-tab {
+      flex-shrink: 0;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      text-align: center;
+      min-width: 78px;
+      color: var(--text);
+    }
+
+    .day-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .day-tab-num {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .day-tab-date {
+      display: block;
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 1px;
+    }
+
+    .timeline-list {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 14px;
+      bottom: 14px;
+      width: 2.5px;
+      background-color: var(--border-tint);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -18px;
+      top: 18px;
+      width: 13px;
+      height: 13px;
+      border-radius: var(--radius-full);
+      background-color: var(--surface);
+      border: 3px solid var(--accent);
+      z-index: 2;
+    }
+
+    .timeline-item.done .timeline-dot {
+      background-color: var(--accent);
+    }
+
+    .timeline-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-card.synced {
+      border-left: 4.5px solid var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .timeline-item.done .timeline-card {
+      opacity: 0.62;
+    }
+
+    .timeline-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-time {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--badge-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-place {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item.done .timeline-place {
+      text-decoration: line-through;
+    }
+
+    .timeline-memo {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+
+    .timeline-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .timeline-actions-left, .timeline-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .transit-connector {
+      display: flex;
+      align-items: center;
+      padding: 6px 0 10px 8px;
+      font-size: 12px;
+      color: var(--badge-text);
+    }
+
+    .transit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-full);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       8. 탭 3: 가계부
+       ========================================================================== */
+    .wallet-banner {
+      background-color: var(--banner-bg);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 12px;
+    }
+
+    .wallet-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .wallet-stat-box {
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .wallet-stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 2px;
+    }
+
+    .wallet-stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .chart-label {
+      width: 52px;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .chart-bar-wrap {
+      flex: 1;
+      height: 11px;
+      background-color: var(--accent-soft);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+    }
+
+    .chart-val {
+      width: 78px;
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--badge-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-select {
+      flex: 1;
+      padding: 9px 10px;
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .expense-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    .expense-info {
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .expense-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .expense-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .expense-amount {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .expense-krw {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--badge-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .expense-local {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       9. 탭 4: 예약·준비물
+       ========================================================================== */
+    .segment-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--accent-soft);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .segment-btn {
+      padding: 9px;
+      border-radius: calc(var(--radius-md) - 3px);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--badge-text);
+    }
+
+    .segment-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .booking-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .booking-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .boarding-leg {
+      background-color: var(--accent-soft);
+      border: 1px dashed var(--border-tint);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+
+    .boarding-leg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--badge-text);
+      margin-bottom: 4px;
+    }
+
+    .boarding-leg-times {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .boarding-leg-route {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .booking-field {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .booking-field-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .booking-field-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .booking-field-val {
+      font-size: 13px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .booking-thumb-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .booking-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-tint);
+      cursor: pointer;
+    }
+
+    .packing-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    .packing-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .packing-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .packing-item.checked .packing-checkbox {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .packing-item.checked .packing-text {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================================
+       10. 탭 5: 설정
+       ========================================================================== */
+    .trip-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    .trip-list-item.active {
+      border: 2px solid var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .theme-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background-color: var(--surface);
+      text-align: left;
+    }
+
+    .theme-card.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .theme-swatch-lg {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+    }
+
+    .theme-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .theme-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. 모달, 전체 화면 뷰어, 토스트
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 520px) {
+      .modal-sheet {
+        border-radius: var(--radius-lg);
+        padding-bottom: 20px;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      font-size: 14px;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-section-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--badge-text);
+      margin-bottom: 10px;
+    }
+
+    .sync-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-tint);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .sync-toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .modal-footer .btn {
+      flex: 1;
+    }
+
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      color: #FFFFFF;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .fullscreen-overlay.open {
+      display: flex;
+    }
+
+    .fullscreen-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .big-address-text {
+      font-size: clamp(26px, 7vw, 42px);
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: break-word;
+      max-width: 92vw;
+    }
+
+    .big-address-sub {
+      margin-top: 16px;
+      font-size: 16px;
+      color: #CBD5E1;
+    }
+
+    .fullscreen-img {
+      max-width: 95vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       12. 인쇄 / PDF 전용 스타일
+       ========================================================================== */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        color: #000000;
+      }
+      .app-shell, .modal-backdrop, .fullscreen-overlay, .toast {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        padding: 16px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .print-title {
+        font-size: 22px;
+        font-weight: 800;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .print-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      .print-section {
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+      }
+      .print-section h2 {
+        font-size: 14px;
+        font-weight: 700;
+        background-color: #F1F5F9;
+        padding: 6px 10px;
+        margin-bottom: 8px;
+        border-left: 4px solid #0F172A;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #CBD5E1;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .print-table th {
+        background-color: #F8FAFC;
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell home-mode" id="app-shell">
+    <!-- 상단 고정 헤더 -->
+    <header class="app-header">
+      <div class="header-top">
+        <button type="button" class="trip-selector-btn" data-action="open-trip-switcher" aria-label="여행 전환">
+          <span id="header-trip-title">여정</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <span class="dday-badge" id="header-dday">D-0</span>
+      </div>
+      <div class="header-budget">
+        <div class="header-budget-row">
+          <span id="header-budget-label">남은 예산</span>
+          <strong id="header-budget-amount">0원</strong>
+        </div>
+        <div class="header-progress-track">
+          <div class="header-progress-fill" id="header-budget-bar" style="width:0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content" id="main-content"></main>
+
+    <!-- 플로팅 추가 버튼 -->
+    <button type="button" class="fab" id="fab-add" style="display:none;" aria-label="추가">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
+
+    <!-- 하단 5탭 고정 내비게이션 -->
+    <nav class="bottom-nav" aria-label="메인 내비게이션">
+      <button type="button" class="nav-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>홈</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="itinerary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>일정</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="wallet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+        <span>가계부</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        <span>예약·준비</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>설정</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 공용 모달 시트 -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <!-- 전체 화면 오버레이 -->
+  <div class="fullscreen-overlay" id="fullscreen-overlay">
+    <button type="button" class="fullscreen-close" id="btn-close-fullscreen">닫기</button>
+    <div id="fullscreen-content"></div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 인쇄 전용 영역 -->
+  <div id="print-area"></div>
+
+  <!-- 숨겨진 JSON 복원 입력 -->
+  <input type="file" id="json-import-input" accept="application/json" style="display:none;">
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================================
+         1. 유틸리티 함수
+         ========================================================================== */
+      function uid() {
+        return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatNumber(num) {
+        return Math.round(Number(num) || 0).toLocaleString('ko-KR');
+      }
+
+      function formatDateStr(dateObj) {
+        var y = dateObj.getFullYear();
+        var m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        var d = String(dateObj.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function formatDotDate(dateStr) {
+        return (dateStr || '').replace(/-/g, '.');
+      }
+
+      function getTripDays(trip) {
+        var days = [];
+        if (!trip || !trip.startDate || !trip.endDate) return days;
+        var start = new Date(trip.startDate + 'T00:00:00');
+        var end = new Date(trip.endDate + 'T00:00:00');
+        var weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+        var cur = new Date(start);
+        var idx = 0;
+        while (cur <= end && idx < 60) {
+          days.push({
+            index: idx,
+            dayNum: idx + 1,
+            dateStr: formatDateStr(cur),
+            shortDate: (cur.getMonth() + 1) + '/' + cur.getDate() + '(' + weekdays[cur.getDay()] + ')'
+          });
+          cur.setDate(cur.getDate() + 1);
+          idx++;
+        }
+        return days.length ? days : [{ index: 0, dayNum: 1, dateStr: trip.startDate, shortDate: trip.startDate }];
+      }
+
+      function dateToDayIndex(trip, dateStr) {
+        var days = getTripDays(trip);
+        if (!dateStr || !trip || !trip.startDate) return 0;
+        var start = new Date(trip.startDate + 'T00:00:00');
+        var target = new Date(dateStr + 'T00:00:00');
+        var diff = Math.round((target - start) / 86400000);
+        if (isNaN(diff)) return 0;
+        return Math.max(0, Math.min(days.length - 1, diff));
+      }
+
+      function calcDDay(startDateStr, endDateStr) {
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var start = new Date(startDateStr + 'T00:00:00');
+        var end = new Date(endDateStr + 'T00:00:00');
+        var diffStart = Math.round((start - today) / 86400000);
+        var diffEnd = Math.round((end - today) / 86400000);
+        if (diffStart > 0) return 'D-' + diffStart;
+        if (diffStart <= 0 && diffEnd >= 0) return '여행 중';
+        return '완료';
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2300);
+      }
+
+      function copyText(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('클립보드에 복사되었습니다.');
+        } catch (err) {
+          showToast('복사에 실패했습니다.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function compressImage(file, maxWidth, quality) {
+        var wLimit = maxWidth || 1000;
+        var q = quality || 0.78;
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            var img = new Image();
+            img.onload = function () {
+              var w = img.width;
+              var h = img.height;
+              if (w > wLimit) {
+                h = Math.round((h * wLimit) / w);
+                w = wLimit;
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', q));
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ==========================================================================
+         2. 상수, 6가지 플랫 솔리드 테마 & 7종 플랫 SVG 표지 프리셋
+         ========================================================================== */
+      var ITINERARY_CATS = {
+        sightseeing: { label: '관광', icon: '🏛️' },
+        food:        { label: '맛집', icon: '🍽️' },
+        cafe:        { label: '카페', icon: '☕' },
+        transport:   { label: '이동', icon: '🚆' },
+        flight:      { label: '항공', icon: '✈️' },
+        stay:        { label: '숙소', icon: '🏨' },
+        shopping:    { label: '쇼핑', icon: '🛍️' }
+      };
+
+      var EXPENSE_CATS = {
+        food:        '식비',
+        transport:   '교통',
+        stay:        '숙박',
+        shopping:    '쇼핑',
+        sightseeing: '관광',
+        etc:         '기타'
+      };
+
+      var BOOKING_CATS = {
+        flight:    { label: '항공', icon: '✈️' },
+        stay:      { label: '숙소', icon: '🏨' },
+        transport: { label: '교통·패스', icon: '🚄' },
+        tour:      { label: '투어·티켓', icon: '🎟️' },
+        dining:    { label: '식당·기타', icon: '🍽️' }
+      };
+
+      var PACKING_CATS = {
+        essential: '필수품',
+        clothes:   '의류',
+        tech:      '전자기기',
+        health:    '세면·상비약',
+        etc:       '기타'
+      };
+
+      var THEMES = [
+        { id: 'cobalt',   name: '코발트 블루',   sub: '선명한 블루 솔리드',     color: '#1D4ED8', dark: '#1E3A8A', soft: '#DBEAFE' },
+        { id: 'emerald',  name: '에메랄드 그린', sub: '청량한 그린 솔리드',     color: '#047857', dark: '#064E3B', soft: '#D1FAE5' },
+        { id: 'coral',    name: '코랄 선셋',     sub: '활기찬 코랄 솔리드',     color: '#EA580C', dark: '#9A3412', soft: '#FFEDD5' },
+        { id: 'magenta',  name: '베리 마젠타',   sub: '선명한 마젠타 솔리드',   color: '#BE185D', dark: '#831843', soft: '#FCE7F3' },
+        { id: 'gold',     name: '앤틱 골드',     sub: '고급스러운 옐로우 골드', color: '#CA8A04', dark: '#854D0E', soft: '#FEF9C3' },
+        { id: 'midnight', name: '미드나잇 골드', sub: '시크한 네이비 & 골드',   color: '#1E293B', dark: '#0F172A', soft: '#FEF3C7' }
+      ];
+
+      function buildThemeSignatureSvg(themeObj) {
+        var p = themeObj ? themeObj.color : '#1D4ED8';
+        var d = themeObj ? themeObj.dark : '#1E3A8A';
+        var s = themeObj ? themeObj.soft : '#DBEAFE';
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">' +
+            '<rect width="600" height="320" fill="' + p + '"/>' +
+            '<circle cx="490" cy="80" r="110" fill="' + d + '"/>' +
+            '<circle cx="490" cy="80" r="54" fill="' + s + '" opacity="0.28"/>' +
+            '<rect x="-20" y="210" width="320" height="140" rx="28" fill="' + d + '" opacity="0.65"/>' +
+            '<circle cx="110" cy="95" r="24" fill="' + s + '" opacity="0.35"/>' +
+          '</svg>';
+        return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+      }
+
+      var COVER_PRESETS = [
+        { id: 'theme-sig', name: '테마 컬러 시그니처', dynamic: true },
+        {
+          id: 'city-skyline',
+          name: '도시 스카이라인',
+          bg: 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1E293B"/><circle cx="470" cy="85" r="46" fill="#F59E0B"/><rect x="30" y="170" width="54" height="150" fill="#0F172A"/><rect x="96" y="125" width="64" height="195" fill="#334155"/><rect x="172" y="185" width="48" height="135" fill="#0F172A"/><rect x="232" y="100" width="76" height="220" fill="#0F172A"/><rect x="320" y="150" width="58" height="170" fill="#334155"/><rect x="392" y="118" width="68" height="202" fill="#0F172A"/><rect x="474" y="165" width="96" height="155" fill="#334155"/><rect x="252" y="124" width="12" height="14" fill="#FDE047"/><rect x="276" y="124" width="12" height="14" fill="#FDE047"/><rect x="414" y="142" width="12" height="14" fill="#38BDF8"/><rect x="434" y="142" width="12" height="14" fill="#38BDF8"/></svg>') + '")'
+        },
+        {
+          id: 'ocean-island',
+          name: '바다와 섬',
+          bg: 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#0284C7"/><circle cx="475" cy="78" r="40" fill="#FEF08A"/><path d="M90 215 Q 200 135 310 215 Z" fill="#059669"/><path d="M230 215 Q 320 155 410 215 Z" fill="#047857"/><rect x="0" y="215" width="600" height="105" fill="#0369A1"/><rect x="0" y="255" width="600" height="65" fill="#075985"/><rect x="70" y="236" width="110" height="6" rx="3" fill="#38BDF8"/><rect x="360" y="274" width="140" height="6" rx="3" fill="#38BDF8"/></svg>') + '")'
+        },
+        {
+          id: 'mountain-ridge',
+          name: '산과 능선',
+          bg: 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#C2410C"/><circle cx="300" cy="118" r="52" fill="#FED7AA"/><polygon points="-30,320 165,130 350,320" fill="#7C2D12"/><polygon points="180,320 395,105 620,320" fill="#431407"/><polygon points="395,105 348,152 395,142 442,152" fill="#FFF7ED"/></svg>') + '")'
+        },
+        {
+          id: 'airport-plane',
+          name: '공항과 비행기',
+          bg: 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1D4ED8"/><circle cx="110" cy="255" r="70" fill="#3B82F6"/><circle cx="510" cy="70" r="85" fill="#1E40AF"/><path d="M60 240 Q 260 170 465 100" fill="none" stroke="#BFDBFE" stroke-width="4" stroke-dasharray="10 10"/><polygon points="488,92 435,95 452,112 444,132" fill="#FFFFFF"/><rect x="0" y="270" width="600" height="50" fill="#1E3A8A"/><rect x="40" y="292" width="44" height="6" rx="3" fill="#93C5FD"/><rect x="120" y="292" width="44" height="6" rx="3" fill="#93C5FD"/><rect x="200" y="292" width="44" height="6" rx="3" fill="#93C5FD"/></svg>') + '")'
+        },
+        {
+          id: 'night-moon',
+          name: '야경과 달',
+          bg: 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1E1B4B"/><path d="M465 55 A 42 42 0 1 0 510 112 A 34 34 0 1 1 465 55 Z" fill="#FEF08A"/><circle cx="110" cy="72" r="3" fill="#E0E7FF"/><circle cx="190" cy="110" r="2.5" fill="#E0E7FF"/><circle cx="290" cy="64" r="3.5" fill="#E0E7FF"/><circle cx="370" cy="120" r="2.5" fill="#E0E7FF"/><path d="M0 235 Q 150 185 300 235 T 600 225 L 600 320 L 0 320 Z" fill="#312E81"/><path d="M0 268 Q 180 230 360 268 T 600 260 L 600 320 L 0 320 Z" fill="#0F172A"/></svg>') + '")'
+        },
+        {
+          id: 'boarding-pass',
+          name: '클래식 보딩패스',
+          bg: 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#18181B"/><rect x="24" y="24" width="552" height="272" rx="18" fill="none" stroke="#D97706" stroke-width="2"/><line x1="410" y1="24" x2="410" y2="296" stroke="#D97706" stroke-width="2" stroke-dasharray="8 8"/><circle cx="410" cy="24" r="14" fill="#18181B"/><circle cx="410" cy="296" r="14" fill="#18181B"/><rect x="442" y="64" width="96" height="12" rx="4" fill="#D97706"/><rect x="442" y="92" width="68" height="8" rx="4" fill="#52525B"/><rect x="442" y="196" width="8" height="56" fill="#F4F4F5"/><rect x="456" y="196" width="4" height="56" fill="#F4F4F5"/><rect x="466" y="196" width="12" height="56" fill="#F4F4F5"/><rect x="484" y="196" width="6" height="56" fill="#F4F4F5"/><rect x="496" y="196" width="10" height="56" fill="#F4F4F5"/></svg>') + '")'
+        }
+      ];
+
+      function getCurrentThemeObj() {
+        return THEMES.find(function (t) { return t.id === state.theme; }) || THEMES[0];
+      }
+
+      function getCoverBgStyle(trip) {
+        if (trip && trip.coverType === 'image' && trip.coverImage) {
+          return 'background-image:url(\'' + trip.coverImage + '\');';
+        }
+        var presetId = (trip && trip.coverPreset) || 'theme-sig';
+        if (presetId === 'theme-sig') {
+          return 'background-image:' + buildThemeSignatureSvg(getCurrentThemeObj()) + ';';
+        }
+        var preset = COVER_PRESETS.find(function (p) { return p.id === presetId; });
+        return preset && preset.bg ? 'background-image:' + preset.bg + ';' : 'background-image:' + buildThemeSignatureSvg(getCurrentThemeObj()) + ';';
+      }
+
+      /* ==========================================================================
+         3. 예약 ↔ 일정 자동 연동 엔진
+         ========================================================================== */
+      function sortItineraries(trip) {
+        if (!trip || !Array.isArray(trip.itineraries)) return;
+        trip.itineraries.sort(function (a, b) {
+          if ((a.dayIndex || 0) !== (b.dayIndex || 0)) return (a.dayIndex || 0) - (b.dayIndex || 0);
+          return String(a.time || '99:99').localeCompare(String(b.time || '99:99'));
+        });
+      }
+
+      function removeLinkedItineraries(trip, bookingId) {
+        if (!trip || !Array.isArray(trip.itineraries)) return;
+        trip.itineraries = trip.itineraries.filter(function (i) { return i.bookingId !== bookingId; });
+      }
+
+      function syncBookingToItinerary(trip, booking) {
+        if (!trip || !booking) return;
+        if (!Array.isArray(trip.itineraries)) trip.itineraries = [];
+
+        removeLinkedItineraries(trip, booking.id);
+        if (!booking.syncToItinerary) return;
+
+        if (booking.category === 'flight') {
+          if (booking.outDate || booking.outFlightNo || booking.outRoute) {
+            var outTimeStr = [booking.outDepTime, booking.outArrTime].filter(Boolean).join(' → ');
+            trip.itineraries.push({
+              id: uid(),
+              bookingId: booking.id,
+              dayIndex: dateToDayIndex(trip, booking.outDate || trip.startDate),
+              time: booking.outDepTime || '09:00',
+              category: 'flight',
+              place: '[출국] ' + (booking.outFlightNo ? booking.outFlightNo + ' ' : '') + (booking.outRoute || booking.title),
+              memo: (outTimeStr ? '운항시간: ' + outTimeStr : '') + (booking.code ? ' · 예약번호 ' + booking.code : '') + (booking.memo ? '\n' + booking.memo : ''),
+              transit: '',
+              done: false
+            });
+          }
+          if (booking.inDate && (booking.inFlightNo || booking.inDepTime || booking.inRoute)) {
+            var inTimeStr = [booking.inDepTime, booking.inArrTime].filter(Boolean).join(' → ');
+            trip.itineraries.push({
+              id: uid(),
+              bookingId: booking.id,
+              dayIndex: dateToDayIndex(trip, booking.inDate),
+              time: booking.inDepTime || '16:00',
+              category: 'flight',
+              place: '[귀국] ' + (booking.inFlightNo ? booking.inFlightNo + ' ' : '') + (booking.inRoute || booking.title),
+              memo: (inTimeStr ? '운항시간: ' + inTimeStr : '') + (booking.code ? ' · 예약번호 ' + booking.code : '') + (booking.memo ? '\n' + booking.memo : ''),
+              transit: '',
+              done: false
+            });
+          }
+        } else if (booking.category === 'stay') {
+          trip.itineraries.push({
+            id: uid(),
+            bookingId: booking.id,
+            dayIndex: dateToDayIndex(trip, booking.checkInDate || trip.startDate),
+            time: booking.checkInTime || '15:00',
+            category: 'stay',
+            place: '[체크인] ' + booking.title,
+            memo: (booking.address || '') + (booking.memo ? '\n' + booking.memo : ''),
+            transit: '',
+            done: false
+          });
+          if (booking.checkOutDate) {
+            trip.itineraries.push({
+              id: uid(),
+              bookingId: booking.id,
+              dayIndex: dateToDayIndex(trip, booking.checkOutDate),
+              time: booking.checkOutTime || '11:00',
+              category: 'stay',
+              place: '[체크아웃] ' + booking.title,
+              memo: (booking.code ? '예약번호 ' + booking.code : '') + (booking.memo ? ' · ' + booking.memo : ''),
+              transit: '',
+              done: false
+            });
+          }
+        } else if (booking.category === 'transport') {
+          var tRange = [booking.depTime, booking.arrTime].filter(Boolean).join(' → ');
+          trip.itineraries.push({
+            id: uid(),
+            bookingId: booking.id,
+            dayIndex: dateToDayIndex(trip, booking.date || trip.startDate),
+            time: booking.depTime || '10:00',
+            category: 'transport',
+            place: booking.title + (booking.route ? ' (' + booking.route + ')' : ''),
+            memo: (tRange ? '이용시간: ' + tRange : '') + (booking.memo ? '\n' + booking.memo : ''),
+            transit: '',
+            done: false
+          });
+        } else if (booking.category === 'tour') {
+          trip.itineraries.push({
+            id: uid(),
+            bookingId: booking.id,
+            dayIndex: dateToDayIndex(trip, booking.date || trip.startDate),
+            time: booking.time || '14:00',
+            category: 'sightseeing',
+            place: booking.title,
+            memo: (booking.address || '') + (booking.memo ? '\n' + booking.memo : ''),
+            transit: '',
+            done: false
+          });
+        } else {
+          trip.itineraries.push({
+            id: uid(),
+            bookingId: booking.id,
+            dayIndex: dateToDayIndex(trip, booking.date || trip.startDate),
+            time: booking.time || '19:00',
+            category: 'food',
+            place: booking.title,
+            memo: (booking.address || '') + (booking.memo ? '\n' + booking.memo : ''),
+            transit: '',
+            done: false
+          });
+        }
+
+        sortItineraries(trip);
+      }
+
+      /* ==========================================================================
+         4. 초기 2박 3일 도쿄 여행 샘플 데이터
+         ========================================================================== */
+      function createSampleTrip() {
+        var today = new Date();
+        var d1 = new Date(today); d1.setDate(today.getDate() + 10);
+        var d2 = new Date(today); d2.setDate(today.getDate() + 11);
+        var d3 = new Date(today); d3.setDate(today.getDate() + 12);
+        var startDate = formatDateStr(d1);
+        var midDate = formatDateStr(d2);
+        var endDate = formatDateStr(d3);
+
+        var trip = {
+          id: 'sample-tokyo-v4',
+          title: '도쿄 2박 3일 미식·산책 여행',
+          destination: '일본 도쿄',
+          coverType: 'preset',
+          coverPreset: 'theme-sig',
+          coverImage: '',
+          startDate: startDate,
+          endDate: endDate,
+          currency: 'JPY',
+          exchangeRate: 9.1,
+          budget: 1200000,
+          itineraries: [
+            {
+              id: 'it-cafe-1', dayIndex: 0, time: '16:15', category: 'cafe',
+              place: '블루보틀 시부야 카페', memo: '놀라 플로트 & 한정 디저트',
+              transit: '도보 10분', done: false
+            },
+            {
+              id: 'it-day2-1', dayIndex: 1, time: '10:30', category: 'sightseeing',
+              place: '아사쿠사 센소지 & 나카미세', memo: '오전 산책 후 규카츠 점심',
+              transit: '지하철 20분', done: false
+            },
+            {
+              id: 'it-day2-2', dayIndex: 1, time: '15:00', category: 'shopping',
+              place: '긴자 무인양품 플래그십', memo: '면세 여권 지참',
+              transit: '', done: false
+            }
+          ],
+          expenses: [
+            { id: 'ex-1', dayIndex: 0, title: '게이세이 스카이라이너 왕복', category: 'transport', method: 'card', localAmount: 4500, krwAmount: 40950 },
+            { id: 'ex-2', dayIndex: 0, title: '블루보틀 커피 & 디저트', category: 'food', method: 'card', localAmount: 1850, krwAmount: 16835 },
+            { id: 'ex-3', dayIndex: 0, title: '시부야 스카이 입장권', category: 'sightseeing', method: 'card', localAmount: 2500, krwAmount: 22750 },
+            { id: 'ex-4', dayIndex: 1, title: '아사쿠사 규카츠 점심', category: 'food', method: 'cash', localAmount: 3200, krwAmount: 29120 }
+          ],
+          bookings: [
+            {
+              id: 'bk-flight-1', category: 'flight', title: '대한항공 도쿄 왕복', code: 'KE703-8X92Q',
+              memo: '인천 T2 / 위탁 23kg',
+              outFlightNo: 'KE703', outDate: startDate, outDepTime: '09:00', outArrTime: '11:25', outRoute: 'ICN 인천 → NRT 나리타',
+              inFlightNo: 'KE704', inDate: endDate, inDepTime: '16:50', inArrTime: '19:25', inRoute: 'NRT 나리타 → ICN 인천',
+              image: '', syncToItinerary: true
+            },
+            {
+              id: 'bk-stay-1', category: 'stay', title: '신주쿠 그레이서리 호텔', code: 'AGD-998120',
+              checkInDate: startDate, checkInTime: '15:00', checkOutDate: endDate, checkOutTime: '11:00',
+              address: '1-19-1 Kabukicho, Shinjuku-ku, Tokyo', memo: '더블룸, 금연, 조식 포함',
+              image: '', syncToItinerary: true
+            },
+            {
+              id: 'bk-tour-1', category: 'tour', title: '시부야 스카이 전망대', code: 'TKT-77821',
+              date: midDate, time: '17:30', address: 'Shibuya Scramble Square 14F',
+              memo: '성인 2명, 일몰 타임슬롯',
+              image: '', syncToItinerary: true
+            }
+          ],
+          packing: [
+            { id: 'pk-1', category: 'essential', name: '여권 & 여권 사본', checked: true },
+            { id: 'pk-2', category: 'essential', name: '트래블월렛 카드 & 엔화 현금', checked: true },
+            { id: 'pk-3', category: 'tech', name: '110V 돼지코 어댑터 & 보조배터리', checked: false },
+            { id: 'pk-4', category: 'health', name: '소화제 & 동전파스', checked: false },
+            { id: 'pk-5', category: 'clothes', name: '편한 운동화 & 가벼운 겉옷', checked: false }
+          ]
+        };
+
+        trip.bookings.forEach(function (b) { syncBookingToItinerary(trip, b); });
+        return trip;
+      }
+
+      /* ==========================================================================
+         5. 3단계 안전 스토리지 (IndexedDB 1초 타임아웃 -> localStorage -> 메모리)
+         ========================================================================== */
+      var LS_KEY = 'yeojeong_app_state_v4';
+
+      var Storage = {
+        mode: 'memory',
+        db: null,
+
+        init: async function () {
+          if (typeof indexedDB !== 'undefined') {
+            try {
+              var db = await new Promise(function (resolve, reject) {
+                var settled = false;
+                var timer = setTimeout(function () {
+                  if (!settled) { settled = true; reject(new Error('IDB timeout')); }
+                }, 1000);
+                try {
+                  var req = indexedDB.open('YeojeongDB_v4', 1);
+                  req.onupgradeneeded = function (e) {
+                    var d = e.target.result;
+                    if (!d.objectStoreNames.contains('store')) {
+                      d.createObjectStore('store', { keyPath: 'key' });
+                    }
+                  };
+                  req.onsuccess = function (e) {
+                    clearTimeout(timer);
+                    if (!settled) { settled = true; resolve(e.target.result); }
+                  };
+                  req.onerror = function (e) {
+                    clearTimeout(timer);
+                    if (!settled) { settled = true; reject(e.target.error || new Error('IDB error')); }
+                  };
+                } catch (err) {
+                  clearTimeout(timer);
+                  if (!settled) { settled = true; reject(err); }
+                }
+              });
+              this.db = db;
+              this.mode = 'idb';
+              return;
+            } catch (e) {}
+          }
+
+          try {
+            window.localStorage.setItem('__yj_t__', '1');
+            window.localStorage.removeItem('__yj_t__');
+            this.mode = 'ls';
+          } catch (e) {
+            this.mode = 'memory';
+          }
+        },
+
+        load: async function () {
+          if (this.mode === 'idb' && this.db) {
+            try {
+              return await new Promise(function (resolve, reject) {
+                var tx = Storage.db.transaction('store', 'readonly');
+                var req = tx.objectStore('store').get('appData');
+                req.onsuccess = function () { resolve(req.result ? req.result.value : null); };
+                req.onerror = function () { reject(req.error); };
+              });
+            } catch (e) { return null; }
+          }
+          if (this.mode === 'ls') {
+            try {
+              var raw = window.localStorage.getItem(LS_KEY);
+              return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+          }
+          return null;
+        },
+
+        save: async function (payload) {
+          if (this.mode === 'idb' && this.db) {
+            try {
+              await new Promise(function (resolve, reject) {
+                var tx = Storage.db.transaction('store', 'readwrite');
+                tx.objectStore('store').put({ key: 'appData', value: payload });
+                tx.oncomplete = function () { resolve(); };
+                tx.onerror = function () { reject(tx.error); };
+              });
+              return;
+            } catch (e) {}
+          }
+          if (this.mode === 'ls' || this.mode === 'idb') {
+            try {
+              window.localStorage.setItem(LS_KEY, JSON.stringify(payload));
+            } catch (e) {}
+          }
+        }
+      };
+
+      /* ==========================================================================
+         6. 앱 상태 관리
+         ========================================================================== */
+      var initialSample = createSampleTrip();
+      var state = {
+        trips: [initialSample],
+        activeTripId: initialSample.id,
+        theme: 'cobalt',
+        activeTab: 'home',
+        selectedDayIndex: 0,
+        archiveSubTab: 'bookings',
+        walletFilterDay: 'all',
+        walletFilterMethod: 'all'
+      };
+
+      function getActiveTrip() {
+        return state.trips.find(function (t) { return t.id === state.activeTripId; }) || state.trips[0] || null;
+      }
+
+      async function persistState() {
+        await Storage.save({
+          trips: state.trips,
+          activeTripId: state.activeTripId,
+          theme: state.theme
+        });
+      }
+
+      function applyTheme(themeId) {
+        var valid = THEMES.some(function (t) { return t.id === themeId; });
+        state.theme = valid ? themeId : 'cobalt';
+        if (state.theme === 'cobalt') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', state.theme);
+        }
+        var th = THEMES.find(function (t) { return t.id === state.theme; }) || THEMES[0];
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', th.color);
+      }
+
+      /* ==========================================================================
+         7. 렌더링 로직
+         ========================================================================== */
+      function renderHeader() {
+        var trip = getActiveTrip();
+        var titleEl = document.getElementById('header-trip-title');
+        var ddayEl = document.getElementById('header-dday');
+        var labelEl = document.getElementById('header-budget-label');
+        var amtEl = document.getElementById('header-budget-amount');
+        var barEl = document.getElementById('header-budget-bar');
+
+        if (!trip) {
+          titleEl.textContent = '새 여행 만들기';
+          ddayEl.textContent = '-';
+          labelEl.textContent = '예산';
+          amtEl.textContent = '0원';
+          barEl.style.width = '0%';
+          return;
+        }
+
+        titleEl.textContent = trip.title;
+        ddayEl.textContent = calcDDay(trip.startDate, trip.endDate);
+
+        var totalSpent = (trip.expenses || []).reduce(function (s, e) { return s + (Number(e.krwAmount) || 0); }, 0);
+        var budget = Number(trip.budget) || 0;
+        var remain = budget - totalSpent;
+        var ratio = budget > 0 ? Math.min(100, Math.round((totalSpent / budget) * 100)) : 0;
+
+        if (remain >= 0) {
+          labelEl.textContent = '남은 예산 (지출 ' + ratio + '%)';
+          amtEl.textContent = formatNumber(remain) + '원';
+          barEl.classList.remove('over');
+        } else {
+          labelEl.textContent = '예산 초과';
+          amtEl.textContent = '-' + formatNumber(Math.abs(remain)) + '원';
+          barEl.classList.add('over');
+        }
+        barEl.style.width = ratio + '%';
+      }
+
+      function renderApp() {
+        renderHeader();
+
+        var shell = document.getElementById('app-shell');
+        shell.classList.toggle('home-mode', state.activeTab === 'home');
+
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        });
+
+        var fab = document.getElementById('fab-add');
+        fab.style.display = (state.activeTab === 'home' || state.activeTab === 'settings') ? 'none' : 'flex';
+
+        var main = document.getElementById('main-content');
+        var trip = getActiveTrip();
+
+        if (!trip && state.activeTab !== 'settings') {
+          main.innerHTML =
+            '<div class="empty-state">' +
+              '<strong>등록된 여행이 없습니다.</strong>' +
+              '<p>첫 번째 여행을 추가해 여정을 시작해 보세요.</p>' +
+              '<button type="button" class="btn btn-primary" style="margin-top:16px;" data-action="new-trip">새 여행 추가</button>' +
+            '</div>';
+          return;
+        }
+
+        if (state.activeTab === 'home') renderHomeTab(main, trip);
+        else if (state.activeTab === 'itinerary') renderItineraryTab(main, trip);
+        else if (state.activeTab === 'wallet') renderWalletTab(main, trip);
+        else if (state.activeTab === 'archive') renderArchiveTab(main, trip);
+        else if (state.activeTab === 'settings') renderSettingsTab(main, trip);
+      }
+
+      /* --- 탭 1: 홈 --- */
+      function renderHomeTab(container, trip) {
+        var itineraries = trip.itineraries || [];
+        var doneCount = itineraries.filter(function (i) { return i.done; }).length;
+        var itinPct = itineraries.length ? Math.round((doneCount / itineraries.length) * 100) : 0;
+        var nextItin = itineraries.find(function (i) { return !i.done; }) || itineraries[0] || null;
+
+        var expenses = trip.expenses || [];
+        var totalSpent = expenses.reduce(function (s, e) { return s + (Number(e.krwAmount) || 0); }, 0);
+        var budget = Number(trip.budget) || 0;
+        var remain = budget - totalSpent;
+        var budgetPct = budget > 0 ? Math.min(100, Math.round((totalSpent / budget) * 100)) : 0;
+
+        var bookings = trip.bookings || [];
+        var packing = trip.packing || [];
+        var packedCount = packing.filter(function (p) { return p.checked; }).length;
+        var packPct = packing.length ? Math.round((packedCount / packing.length) * 100) : 0;
+
+        var nextItinHtml = nextItin
+          ? '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+              '<div style="min-width:0;">' +
+                '<div style="font-size:12px; color:var(--badge-text); font-weight:800;">Day ' + ((nextItin.dayIndex || 0) + 1) + ' · ' + escapeHtml(nextItin.time || '--:--') + (nextItin.bookingId ? ' · 예약연동' : '') + '</div>' +
+                '<div style="font-size:15px; font-weight:800; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(nextItin.place) + '</div>' +
+                (nextItin.memo ? '<div style="font-size:12px; color:var(--text-muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(nextItin.memo) + '</div>' : '') +
+              '</div>' +
+              '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nextItin.place) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-stop="1" style="flex-shrink:0;">지도</a>' +
+            '</div>'
+          : '<div style="font-size:13px; color:var(--text-muted);">등록된 일정이 없습니다.</div>';
+
+        var collectionHtml = state.trips.map(function (t) {
+          return '<button type="button" class="collection-card ' + (t.id === trip.id ? 'active' : '') + '" style="' + getCoverBgStyle(t) + '" data-action="switch-trip" data-id="' + escapeHtml(t.id) + '">' +
+            '<div class="collection-card-content">' +
+              '<div class="collection-card-title">' + escapeHtml(t.title) + '</div>' +
+              '<div class="collection-card-date">' + formatDotDate(t.startDate) + '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        container.innerHTML =
+          '<section class="hero-cover" style="' + getCoverBgStyle(trip) + '">' +
+            '<div class="hero-top">' +
+              '<span class="hero-dest-pill">' + escapeHtml(trip.destination || '목적지 미설정') + '</span>' +
+              '<div class="hero-top-actions">' +
+                '<button type="button" class="hero-glass-btn" data-action="open-cover-modal">표지 변경</button>' +
+                '<button type="button" class="hero-glass-btn" data-action="open-trip-switcher">여행 전환 ▾</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hero-bottom">' +
+              '<span class="hero-dday">' + escapeHtml(calcDDay(trip.startDate, trip.endDate)) + '</span>' +
+              '<h1 class="hero-title">' + escapeHtml(trip.title) + '</h1>' +
+              '<div class="hero-dates">' + formatDotDate(trip.startDate) + ' ~ ' + formatDotDate(trip.endDate) + '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="quick-actions-grid">' +
+            '<button type="button" class="quick-btn" data-action="quick-add-itinerary">' +
+              '<span class="quick-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>' +
+              '<span>+ 일정</span>' +
+            '</button>' +
+            '<button type="button" class="quick-btn" data-action="quick-add-expense">' +
+              '<span class="quick-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span>' +
+              '<span>+ 지출</span>' +
+            '</button>' +
+            '<button type="button" class="quick-btn" data-action="quick-stay-address">' +
+              '<span class="quick-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>' +
+              '<span>숙소 주소</span>' +
+            '</button>' +
+            '<button type="button" class="quick-btn" data-action="print-trip">' +
+              '<span class="quick-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg></span>' +
+              '<span>인쇄/PDF</span>' +
+            '</button>' +
+          '</section>' +
+
+          '<section class="dash-card" data-action="go-tab" data-tab="itinerary">' +
+            '<div class="dash-card-header">' +
+              '<span class="dash-card-title">다음 일정 · 완료 ' + itinPct + '%</span>' +
+              '<span class="dash-card-link">전체 보기 ›</span>' +
+            '</div>' +
+            nextItinHtml +
+          '</section>' +
+
+          '<section class="dash-card" data-action="go-tab" data-tab="wallet">' +
+            '<div class="dash-card-header">' +
+              '<span class="dash-card-title">예산 현황 (' + escapeHtml(trip.currency || 'KRW') + ')</span>' +
+              '<span class="dash-card-link">가계부 ›</span>' +
+            '</div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">' +
+              '<div><span style="font-size:11px; color:var(--text-muted);">사용 금액</span><div style="font-size:19px; font-weight:800; color:var(--badge-text); font-variant-numeric:tabular-nums;">' + formatNumber(totalSpent) + '원</div></div>' +
+              '<div style="text-align:right;"><span style="font-size:11px; color:var(--text-muted);">' + (remain >= 0 ? '남은 예산' : '예산 초과') + '</span><div style="font-size:15px; font-weight:800; color:' + (remain < 0 ? 'var(--danger)' : 'var(--text)') + '; font-variant-numeric:tabular-nums;">' + (remain >= 0 ? formatNumber(remain) : '-' + formatNumber(Math.abs(remain))) + '원</div></div>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill ' + (remain < 0 ? 'over' : '') + '" style="width:' + budgetPct + '%;"></div></div>' +
+          '</section>' +
+
+          '<section class="dash-card" data-action="go-tab" data-tab="archive">' +
+            '<div class="dash-card-header">' +
+              '<span class="dash-card-title">예약 ' + bookings.length + '건 · 준비물 ' + packPct + '%</span>' +
+              '<span class="dash-card-link">예약·준비 ›</span>' +
+            '</div>' +
+            '<div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">준비 완료 ' + packedCount + ' / ' + packing.length + '개</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + packPct + '%;"></div></div>' +
+          '</section>' +
+
+          '<div class="section-title"><span>내 여행 컬렉션 (' + state.trips.length + ')</span></div>' +
+          '<div class="collection-scroll">' +
+            collectionHtml +
+            '<button type="button" class="collection-add-card" data-action="new-trip">' +
+              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>' +
+              '<span>+ 새 여행</span>' +
+            '</button>' +
+          '</div>';
+      }
+
+      /* --- 탭 2: 일정 --- */
+      function renderItineraryTab(container, trip) {
+        var days = getTripDays(trip);
+        if (state.selectedDayIndex >= days.length) state.selectedDayIndex = 0;
+        var dayItems = (trip.itineraries || []).filter(function (i) { return i.dayIndex === state.selectedDayIndex; });
+
+        var html = '<div class="day-tabs">';
+        days.forEach(function (d) {
+          html +=
+            '<button type="button" class="day-tab ' + (d.index === state.selectedDayIndex ? 'active' : '') + '" data-action="select-day" data-index="' + d.index + '">' +
+              '<span class="day-tab-num">Day ' + d.dayNum + '</span>' +
+              '<span class="day-tab-date">' + escapeHtml(d.shortDate) + '</span>' +
+            '</button>';
+        });
+        html += '</div>';
+
+        if (!dayItems.length) {
+          html += '<div class="empty-state"><strong>Day ' + (state.selectedDayIndex + 1) + ' 일정이 비어 있습니다.</strong><p>우측 하단 + 버튼을 눌러 일정을 추가하거나 예약을 연동해 보세요.</p></div>';
+        } else {
+          html += '<div class="timeline-list">';
+          dayItems.forEach(function (item, idx) {
+            var cat = ITINERARY_CATS[item.category] || ITINERARY_CATS.sightseeing;
+            var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.place);
+            var isSynced = Boolean(item.bookingId);
+
+            html +=
+              '<div class="timeline-item ' + (item.done ? 'done' : '') + '">' +
+                '<div class="timeline-dot"></div>' +
+                '<div class="timeline-card ' + (isSynced ? 'synced' : '') + '">' +
+                  '<div class="timeline-header">' +
+                    '<div class="timeline-meta">' +
+                      '<span class="timeline-time">' + escapeHtml(item.time || '--:--') + '</span>' +
+                      '<span class="badge">' + cat.icon + ' ' + cat.label + '</span>' +
+                      (isSynced ? '<span class="badge badge-sync">예약 연동</span>' : '') +
+                    '</div>' +
+                    '<button type="button" class="btn btn-sm ' + (item.done ? 'btn-primary' : 'btn-outline') + '" data-action="toggle-itinerary-done" data-id="' + escapeHtml(item.id) + '">' + (item.done ? '✓ 완료' : '체크') + '</button>' +
+                  '</div>' +
+                  '<div class="timeline-place">' + escapeHtml(item.place) + '</div>' +
+                  (item.memo ? '<div class="timeline-memo">' + escapeHtml(item.memo) + '</div>' : '') +
+                  '<div class="timeline-actions">' +
+                    '<div class="timeline-actions-left">' +
+                      '<a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">지도</a>' +
+                      (isSynced ? '<button type="button" class="btn btn-sm btn-outline" data-action="open-linked-booking" data-booking-id="' + escapeHtml(item.bookingId) + '">예약 보기</button>' : '') +
+                    '</div>' +
+                    '<div class="timeline-actions-right">' +
+                      '<button type="button" class="btn-icon" data-action="move-itinerary" data-id="' + escapeHtml(item.id) + '" data-dir="-1" ' + (idx === 0 ? 'disabled style="opacity:0.35"' : '') + '>↑</button>' +
+                      '<button type="button" class="btn-icon" data-action="move-itinerary" data-id="' + escapeHtml(item.id) + '" data-dir="1" ' + (idx === dayItems.length - 1 ? 'disabled style="opacity:0.35"' : '') + '>↓</button>' +
+                      '<button type="button" class="btn-icon" data-action="edit-itinerary" data-id="' + escapeHtml(item.id) + '">✎</button>' +
+                      '<button type="button" class="btn-icon" data-action="delete-itinerary" data-id="' + escapeHtml(item.id) + '">✕</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                (item.transit && idx < dayItems.length - 1
+                  ? '<div class="transit-connector"><span class="transit-pill">↓ ' + escapeHtml(item.transit) + '</span></div>'
+                  : '<div style="height:10px;"></div>') +
+              '</div>';
+          });
+          html += '</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      /* --- 탭 3: 가계부 --- */
+      function renderWalletTab(container, trip) {
+        var expenses = trip.expenses || [];
+        var days = getTripDays(trip);
+        var budget = Number(trip.budget) || 0;
+        var rate = Number(trip.exchangeRate) || 1;
+        var cur = trip.currency || 'KRW';
+
+        var totalKrw = expenses.reduce(function (s, e) { return s + (Number(e.krwAmount) || 0); }, 0);
+        var totalLocal = expenses.reduce(function (s, e) { return s + (Number(e.localAmount) || 0); }, 0);
+        var remainKrw = budget - totalKrw;
+        var ratio = budget > 0 ? Math.min(100, Math.round((totalKrw / budget) * 100)) : 0;
+
+        var cardKrw = expenses.filter(function (e) { return e.method === 'card'; }).reduce(function (s, e) { return s + (Number(e.krwAmount) || 0); }, 0);
+        var cashKrw = expenses.filter(function (e) { return e.method === 'cash'; }).reduce(function (s, e) { return s + (Number(e.krwAmount) || 0); }, 0);
+
+        var catTotals = {};
+        Object.keys(EXPENSE_CATS).forEach(function (k) { catTotals[k] = 0; });
+        expenses.forEach(function (e) {
+          var k = EXPENSE_CATS[e.category] ? e.category : 'etc';
+          catTotals[k] += Number(e.krwAmount) || 0;
+        });
+
+        var filtered = expenses.filter(function (e) {
+          var matchDay = state.walletFilterDay === 'all' || String(e.dayIndex) === state.walletFilterDay;
+          var matchMethod = state.walletFilterMethod === 'all' || e.method === state.walletFilterMethod;
+          return matchDay && matchMethod;
+        });
+
+        var chartHtml = Object.keys(EXPENSE_CATS).map(function (key) {
+          var val = catTotals[key] || 0;
+          var pct = totalKrw > 0 ? Math.round((val / totalKrw) * 100) : 0;
+          return '<div class="chart-row">' +
+            '<span class="chart-label">' + EXPENSE_CATS[key] + '</span>' +
+            '<div class="chart-bar-wrap"><div class="chart-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<span class="chart-val">' + formatNumber(val) + '원</span>' +
+          '</div>';
+        }).join('');
+
+        var dayOptions = days.map(function (d) {
+          return '<option value="' + d.index + '" ' + (state.walletFilterDay === String(d.index) ? 'selected' : '') + '>Day ' + d.dayNum + ' (' + escapeHtml(d.shortDate) + ')</option>';
+        }).join('');
+
+        var listHtml = '';
+        if (!filtered.length) {
+          listHtml = '<div class="empty-state"><strong>지출 내역이 없습니다.</strong><p>우측 하단 + 버튼으로 지출을 기록해 보세요.</p></div>';
+        } else {
+          listHtml = filtered.map(function (e) {
+            return '<div class="expense-item">' +
+              '<div class="expense-info" data-action="edit-expense" data-id="' + escapeHtml(e.id) + '">' +
+                '<div class="expense-title">' + escapeHtml(e.title) + '</div>' +
+                '<div class="expense-sub">' +
+                  '<span class="badge">Day ' + ((e.dayIndex || 0) + 1) + '</span>' +
+                  '<span>' + (EXPENSE_CATS[e.category] || '기타') + '</span> · <span>' + (e.method === 'cash' ? '현금' : '카드') + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="expense-amount">' +
+                '<div class="expense-krw">' + formatNumber(e.krwAmount) + '원</div>' +
+                (cur !== 'KRW' && e.localAmount ? '<div class="expense-local">' + formatNumber(e.localAmount) + ' ' + escapeHtml(cur) + '</div>' : '') +
+              '</div>' +
+              '<button type="button" class="btn-icon" data-action="delete-expense" data-id="' + escapeHtml(e.id) + '">✕</button>' +
+            '</div>';
+          }).join('');
+        }
+
+        container.innerHTML =
+          '<div class="wallet-banner">' +
+            '<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">' +
+              '<span style="font-size:13px; opacity:0.9; font-weight:700;">총 지출</span>' +
+              '<span style="font-size:12px; opacity:0.9;">환율: 1 ' + escapeHtml(cur) + ' = ' + rate + '원</span>' +
+            '</div>' +
+            '<div style="font-size:25px; font-weight:800; font-variant-numeric:tabular-nums;">' +
+              formatNumber(totalKrw) + '원' +
+              (cur !== 'KRW' ? ' <span style="font-size:13px; font-weight:600; opacity:0.86;">(' + formatNumber(totalLocal) + ' ' + escapeHtml(cur) + ')</span>' : '') +
+            '</div>' +
+            '<div class="header-progress-track" style="margin:12px 0 7px; height:8px;"><div class="header-progress-fill ' + (remainKrw < 0 ? 'over' : '') + '" style="width:' + ratio + '%;"></div></div>' +
+            '<div style="display:flex; justify-content:space-between; font-size:12px; opacity:0.92;">' +
+              '<span>총 예산 ' + formatNumber(budget) + '원</span>' +
+              '<strong>' + (remainKrw >= 0 ? '남음 ' + formatNumber(remainKrw) + '원' : '초과 ' + formatNumber(Math.abs(remainKrw)) + '원') + '</strong>' +
+            '</div>' +
+            '<div class="wallet-summary-grid">' +
+              '<div class="wallet-stat-box"><div class="wallet-stat-label">카드 지출</div><div class="wallet-stat-val">' + formatNumber(cardKrw) + '원</div></div>' +
+              '<div class="wallet-stat-box"><div class="wallet-stat-label">현금 지출</div><div class="wallet-stat-val">' + formatNumber(cashKrw) + '원</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card"><div style="font-size:14px; font-weight:800; color:var(--badge-text); margin-bottom:12px;">카테고리별 지출</div>' + chartHtml + '</div>' +
+          '<div class="section-title"><span>지출 내역 (' + filtered.length + ')</span></div>' +
+          '<div class="filter-bar">' +
+            '<select class="filter-select" id="wallet-filter-day"><option value="all">전체 날짜</option>' + dayOptions + '</select>' +
+            '<select class="filter-select" id="wallet-filter-method">' +
+              '<option value="all" ' + (state.walletFilterMethod === 'all' ? 'selected' : '') + '>전체 결제수단</option>' +
+              '<option value="card" ' + (state.walletFilterMethod === 'card' ? 'selected' : '') + '>카드</option>' +
+              '<option value="cash" ' + (state.walletFilterMethod === 'cash' ? 'selected' : '') + '>현금</option>' +
+            '</select>' +
+          '</div>' +
+          listHtml;
+
+        document.getElementById('wallet-filter-day').addEventListener('change', function (e) {
+          state.walletFilterDay = e.target.value;
+          renderApp();
+        });
+        document.getElementById('wallet-filter-method').addEventListener('change', function (e) {
+          state.walletFilterMethod = e.target.value;
+          renderApp();
+        });
+      }
+
+      /* --- 탭 4: 예약·준비물 --- */
+      function renderBookingBody(b) {
+        var body = '';
+        if (b.category === 'flight') {
+          if (b.outDate || b.outFlightNo || b.outRoute) {
+            body +=
+              '<div class="boarding-leg">' +
+                '<div class="boarding-leg-top"><span>🛫 가는 편 · ' + formatDotDate(b.outDate) + '</span><span>' + escapeHtml(b.outFlightNo || '') + '</span></div>' +
+                '<div class="boarding-leg-times">' + escapeHtml(b.outDepTime || '--:--') + ' <span style="color:var(--accent);">→</span> ' + escapeHtml(b.outArrTime || '--:--') + '</div>' +
+                (b.outRoute ? '<div class="boarding-leg-route">' + escapeHtml(b.outRoute) + '</div>' : '') +
+              '</div>';
+          }
+          if (b.inDate && (b.inFlightNo || b.inDepTime || b.inRoute)) {
+            body +=
+              '<div class="boarding-leg">' +
+                '<div class="boarding-leg-top"><span>🛬 오는 편 · ' + formatDotDate(b.inDate) + '</span><span>' + escapeHtml(b.inFlightNo || '') + '</span></div>' +
+                '<div class="boarding-leg-times">' + escapeHtml(b.inDepTime || '--:--') + ' <span style="color:var(--accent);">→</span> ' + escapeHtml(b.inArrTime || '--:--') + '</div>' +
+                (b.inRoute ? '<div class="boarding-leg-route">' + escapeHtml(b.inRoute) + '</div>' : '') +
+              '</div>';
+          }
+        } else if (b.category === 'stay') {
+          body +=
+            '<div class="boarding-leg">' +
+              '<div class="boarding-leg-top"><span>체크인 / 체크아웃</span></div>' +
+              '<div style="font-size:13px; font-weight:700;">IN: ' + formatDotDate(b.checkInDate) + ' ' + escapeHtml(b.checkInTime || '') + '</div>' +
+              (b.checkOutDate ? '<div style="font-size:13px; font-weight:700; margin-top:2px;">OUT: ' + formatDotDate(b.checkOutDate) + ' ' + escapeHtml(b.checkOutTime || '') + '</div>' : '') +
+            '</div>';
+        } else if (b.category === 'transport') {
+          body +=
+            '<div class="boarding-leg">' +
+              '<div class="boarding-leg-top"><span>이용 일시 · ' + formatDotDate(b.date) + '</span></div>' +
+              '<div class="boarding-leg-times">' + escapeHtml(b.depTime || '--:--') + (b.arrTime ? ' <span style="color:var(--accent);">→</span> ' + escapeHtml(b.arrTime) : '') + '</div>' +
+              (b.route ? '<div class="boarding-leg-route">' + escapeHtml(b.route) + '</div>' : '') +
+            '</div>';
+        } else {
+          body +=
+            '<div style="font-size:13px; font-weight:700; color:var(--badge-text); margin-bottom:8px;">' +
+              formatDotDate(b.date) + (b.time ? ' · ' + escapeHtml(b.time) : '') +
+            '</div>';
+        }
+        return body;
+      }
+
+      function renderArchiveTab(container, trip) {
+        var html =
+          '<div class="segment-control">' +
+            '<button type="button" class="segment-btn ' + (state.archiveSubTab === 'bookings' ? 'active' : '') + '" data-action="switch-archive" data-sub="bookings">예약·바우처</button>' +
+            '<button type="button" class="segment-btn ' + (state.archiveSubTab === 'packing' ? 'active' : '') + '" data-action="switch-archive" data-sub="packing">준비물</button>' +
+          '</div>';
+
+        if (state.archiveSubTab === 'bookings') {
+          var bookings = trip.bookings || [];
+          if (!bookings.length) {
+            html += '<div class="empty-state"><strong>등록된 예약이 없습니다.</strong><p>항공편, 숙소, 교통, 투어 예약을 추가하면 일정 탭에 자동 연동됩니다.</p></div>';
+          } else {
+            bookings.forEach(function (b) {
+              var catInfo = BOOKING_CATS[b.category] || { label: '예약', icon: '📄' };
+              html +=
+                '<div class="booking-card">' +
+                  '<div class="booking-top">' +
+                    '<div>' +
+                      '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                        '<span class="badge">' + catInfo.icon + ' ' + catInfo.label + '</span>' +
+                        (b.syncToItinerary ? '<span class="badge badge-sync">일정 연동됨</span>' : '') +
+                      '</div>' +
+                      '<div class="booking-title">' + escapeHtml(b.title) + '</div>' +
+                    '</div>' +
+                    '<div style="display:flex; gap:6px;">' +
+                      '<button type="button" class="btn-icon" data-action="edit-booking" data-id="' + escapeHtml(b.id) + '">✎</button>' +
+                      '<button type="button" class="btn-icon" data-action="delete-booking" data-id="' + escapeHtml(b.id) + '">✕</button>' +
+                    '</div>' +
+                  '</div>' +
+                  renderBookingBody(b) +
+                  (b.code
+                    ? '<div class="booking-field"><div class="booking-field-content"><div class="booking-field-label">예약번호</div><div class="booking-field-val">' + escapeHtml(b.code) + '</div></div><button type="button" class="btn btn-sm btn-secondary" data-action="copy-text" data-text="' + escapeHtml(b.code) + '">복사</button></div>'
+                    : '') +
+                  (b.address
+                    ? '<div class="booking-field"><div class="booking-field-content"><div class="booking-field-label">현지 주소 / 장소</div><div class="booking-field-val">' + escapeHtml(b.address) + '</div></div><div style="display:flex; gap:4px; flex-shrink:0;"><button type="button" class="btn btn-sm btn-outline" data-action="copy-text" data-text="' + escapeHtml(b.address) + '">복사</button><button type="button" class="btn btn-sm btn-primary" data-action="show-big-address" data-text="' + escapeHtml(b.address) + '" data-sub="' + escapeHtml(b.title) + '">크게 보기</button></div></div>'
+                    : '') +
+                  (b.memo ? '<div style="font-size:13px; color:var(--text-muted); margin-top:6px;">' + escapeHtml(b.memo) + '</div>' : '') +
+                  (b.image
+                    ? '<div class="booking-thumb-wrap"><img src="' + b.image + '" alt="바우처" class="booking-thumb" data-action="view-image" data-id="' + escapeHtml(b.id) + '"><span style="font-size:12px; color:var(--text-muted);">바우처/QR (클릭하여 확대)</span></div>'
+                    : '') +
+                '</div>';
+            });
+          }
+        } else {
+          var packing = trip.packing || [];
+          var checkedCount = packing.filter(function (p) { return p.checked; }).length;
+          var pct = packing.length ? Math.round((checkedCount / packing.length) * 100) : 0;
+
+          html +=
+            '<div class="card">' +
+              '<div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px;"><strong>준비 완료율</strong><strong style="color:var(--badge-text);">' + checkedCount + ' / ' + packing.length + ' (' + pct + '%)</strong></div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+            '</div>';
+
+          if (!packing.length) {
+            html += '<div class="empty-state"><strong>준비물 목록이 비어 있습니다.</strong><p>우측 하단 + 버튼으로 준비물을 추가해 보세요.</p></div>';
+          } else {
+            Object.keys(PACKING_CATS).forEach(function (catKey) {
+              var items = packing.filter(function (p) { return p.category === catKey; });
+              if (!items.length) return;
+              html += '<div class="section-title"><span>' + PACKING_CATS[catKey] + ' (' + items.length + ')</span></div>';
+              items.forEach(function (item) {
+                html +=
+                  '<div class="packing-item ' + (item.checked ? 'checked' : '') + '">' +
+                    '<div class="packing-left" data-action="toggle-packing" data-id="' + escapeHtml(item.id) + '">' +
+                      '<div class="packing-checkbox">' + (item.checked ? '✓' : '') + '</div>' +
+                      '<span class="packing-text">' + escapeHtml(item.name) + '</span>' +
+                    '</div>' +
+                    '<button type="button" class="btn-icon" data-action="delete-packing" data-id="' + escapeHtml(item.id) + '">✕</button>' +
+                  '</div>';
+              });
+            });
+          }
+        }
+
+        container.innerHTML = html;
+      }
+
+      /* --- 탭 5: 설정 --- */
+      function renderSettingsTab(container, trip) {
+        var tripsHtml = state.trips.map(function (t) {
+          var isActive = trip && t.id === trip.id;
+          return '<div class="trip-list-item ' + (isActive ? 'active' : '') + '">' +
+            '<div style="flex:1; min-width:0; cursor:pointer;" data-action="switch-trip" data-id="' + escapeHtml(t.id) + '">' +
+              '<div style="font-weight:800; font-size:15px;">' + escapeHtml(t.title) + '</div>' +
+              '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + formatDotDate(t.startDate) + ' ~ ' + formatDotDate(t.endDate) + ' · ' + escapeHtml(t.currency) + '</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px;">' +
+              '<button type="button" class="btn-icon" data-action="edit-trip" data-id="' + escapeHtml(t.id) + '">✎</button>' +
+              '<button type="button" class="btn-icon" data-action="delete-trip" data-id="' + escapeHtml(t.id) + '">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var themeHtml = THEMES.map(function (th) {
+          return '<button type="button" class="theme-card ' + (state.theme === th.id ? 'active' : '') + '" data-action="set-theme" data-theme="' + th.id + '">' +
+            '<span class="theme-swatch-lg" style="background-color:' + th.color + ';"></span>' +
+            '<div><div class="theme-name">' + th.name + '</div><div class="theme-sub">' + th.sub + '</div></div>' +
+          '</button>';
+        }).join('');
+
+        container.innerHTML =
+          '<div class="section-title" style="margin-top:0;"><span>내 여행 목록 (' + state.trips.length + ')</span><button type="button" class="btn btn-sm btn-primary" data-action="new-trip">+ 새 여행</button></div>' +
+          tripsHtml +
+          '<div class="section-title"><span>테마 포인트 컬러 (플랫 솔리드)</span></div>' +
+          '<div class="card"><div class="theme-grid">' + themeHtml + '</div></div>' +
+          '<div class="section-title"><span>표지 & 인쇄 / 백업</span></div>' +
+          '<div class="card" style="display:flex; flex-direction:column; gap:10px;">' +
+            '<button type="button" class="btn btn-secondary" data-action="open-cover-modal" ' + (!trip ? 'disabled' : '') + '>현재 여행 표지 디자인 변경</button>' +
+            '<button type="button" class="btn btn-primary" data-action="print-trip" ' + (!trip ? 'disabled' : '') + '>현재 여행 일정표 인쇄 / PDF 저장</button>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+              '<button type="button" class="btn btn-outline" data-action="export-json">JSON 백업</button>' +
+              '<button type="button" class="btn btn-outline" data-action="import-json">JSON 복원</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* ==========================================================================
+         8. 모달 함수들
+         ========================================================================== */
+      function openModal(html) {
+        document.getElementById('modal-sheet').innerHTML = html;
+        document.getElementById('modal-backdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      }
+
+      function openFullscreen(html) {
+        document.getElementById('fullscreen-content').innerHTML = html;
+        document.getElementById('fullscreen-overlay').classList.add('open');
+      }
+
+      function closeFullscreen() {
+        document.getElementById('fullscreen-overlay').classList.remove('open');
+      }
+
+      function openConfirmModal(title, message, onConfirm) {
+        openModal(
+          '<div class="modal-header"><span class="modal-title">' + escapeHtml(title) + '</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">' + escapeHtml(message) + '</p>' +
+          '<div class="modal-footer">' +
+            '<button type="button" class="btn btn-outline" data-action="close-modal">취소</button>' +
+            '<button type="button" class="btn btn-danger" id="btn-confirm-ok">삭제</button>' +
+          '</div>'
+        );
+        document.getElementById('btn-confirm-ok').addEventListener('click', async function () {
+          closeModal();
+          await onConfirm();
+        });
+      }
+
+      function openTripSwitcherModal() {
+        var listHtml = state.trips.map(function (t) {
+          return '<div class="trip-list-item ' + (t.id === state.activeTripId ? 'active' : '') + '" style="cursor:pointer;" data-action="switch-trip-modal" data-id="' + escapeHtml(t.id) + '">' +
+            '<div><div style="font-weight:800;">' + escapeHtml(t.title) + '</div><div style="font-size:12px; color:var(--text-muted);">' + formatDotDate(t.startDate) + ' ~ ' + formatDotDate(t.endDate) + '</div></div>' +
+            (t.id === state.activeTripId ? '<span class="badge">현재</span>' : '') +
+          '</div>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header"><span class="modal-title">여행 선택</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          listHtml +
+          '<div class="modal-footer"><button type="button" class="btn btn-primary" data-action="new-trip-from-modal">새 여행 추가</button></div>'
+        );
+      }
+
+      function openCoverModal() {
+        var trip = getActiveTrip();
+        if (!trip) return;
+        var curPreset = trip.coverType === 'image' ? '' : (trip.coverPreset || 'theme-sig');
+        var sigBg = buildThemeSignatureSvg(getCurrentThemeObj());
+        var presetsHtml = COVER_PRESETS.map(function (p) {
+          var styleBg = p.dynamic ? 'background-image:' + sigBg + ';' : 'background-image:' + p.bg + ';';
+          return '<button type="button" class="cover-preset-btn ' + (curPreset === p.id ? 'active' : '') + '" style="' + styleBg + '" data-action="select-cover-preset" data-preset="' + p.id + '">' + p.name + '</button>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header"><span class="modal-title">표지 변경</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<div class="form-group"><label class="form-label">7가지 플랫 기하학 표지 프리셋</label><div class="cover-preset-grid">' + presetsHtml + '</div></div>' +
+          '<div class="form-group"><label class="form-label">내 사진 업로드 (자동 압축 · 오프라인 저장)</label><input type="file" accept="image/*" class="form-input" id="cover-img-file"></div>' +
+          '<div class="modal-footer"><button type="button" class="btn btn-outline" data-action="close-modal">닫기</button></div>'
+        );
+
+        document.getElementById('cover-img-file').addEventListener('change', async function (e) {
+          var file = e.target.files[0];
+          if (!file) return;
+          try {
+            var dataUrl = await compressImage(file, 1000, 0.78);
+            trip.coverType = 'image';
+            trip.coverImage = dataUrl;
+            await persistState();
+            closeModal();
+            renderApp();
+            showToast('표지 사진이 저장되었습니다.');
+          } catch (err) {
+            showToast('이미지를 불러오지 못했습니다.');
+          }
+        });
+      }
+
+      function buildBookingDynamicFields(cat, item, trip) {
+        var start = trip.startDate || formatDateStr(new Date());
+        var end = trip.endDate || start;
+        var v = function (key, def) { return escapeHtml(item && item[key] !== undefined ? item[key] : (def || '')); };
+
+        if (cat === 'flight') {
+          return (
+            '<div class="form-group"><label class="form-label">항공사 / 예약명</label><input type="text" class="form-input" name="title" placeholder="예: 대한항공 도쿄 왕복" value="' + v('title') + '" required></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">예약번호</label><input type="text" class="form-input" name="code" placeholder="예: ABC123" value="' + v('code') + '"></div>' +
+              '<div class="form-group"><label class="form-label">터미널 / 수하물 메모</label><input type="text" class="form-input" name="memo" placeholder="예: 인천 T2 / 위탁 23kg" value="' + v('memo') + '"></div>' +
+            '</div>' +
+            '<div class="form-section-box">' +
+              '<div class="form-section-title">🛫 가는 편 (출발일)</div>' +
+              '<div class="form-row">' +
+                '<div class="form-group"><label class="form-label">편명</label><input type="text" class="form-input" name="outFlightNo" placeholder="예: KE703" value="' + v('outFlightNo') + '"></div>' +
+                '<div class="form-group"><label class="form-label">출발일</label><input type="date" class="form-input" name="outDate" value="' + v('outDate', start) + '"></div>' +
+              '</div>' +
+              '<div class="form-row">' +
+                '<div class="form-group"><label class="form-label">출발시간</label><input type="time" class="form-input" name="outDepTime" value="' + v('outDepTime', '09:00') + '"></div>' +
+                '<div class="form-group"><label class="form-label">도착시간</label><input type="time" class="form-input" name="outArrTime" value="' + v('outArrTime', '11:25') + '"></div>' +
+              '</div>' +
+              '<div class="form-group" style="margin-bottom:0;"><label class="form-label">구간</label><input type="text" class="form-input" name="outRoute" placeholder="예: ICN 인천 → NRT 나리타" value="' + v('outRoute') + '"></div>' +
+            '</div>' +
+            '<div class="form-section-box">' +
+              '<div class="form-section-title">🛬 오는 편 (귀국일 · 편도면 비워두기)</div>' +
+              '<div class="form-row">' +
+                '<div class="form-group"><label class="form-label">편명</label><input type="text" class="form-input" name="inFlightNo" placeholder="예: KE704" value="' + v('inFlightNo') + '"></div>' +
+                '<div class="form-group"><label class="form-label">귀국일</label><input type="date" class="form-input" name="inDate" value="' + v('inDate', item ? '' : end) + '"></div>' +
+              '</div>' +
+              '<div class="form-row">' +
+                '<div class="form-group"><label class="form-label">출발시간</label><input type="time" class="form-input" name="inDepTime" value="' + v('inDepTime') + '"></div>' +
+                '<div class="form-group"><label class="form-label">도착시간</label><input type="time" class="form-input" name="inArrTime" value="' + v('inArrTime') + '"></div>' +
+              '</div>' +
+              '<div class="form-group" style="margin-bottom:0;"><label class="form-label">구간</label><input type="text" class="form-input" name="inRoute" placeholder="예: NRT 나리타 → ICN 인천" value="' + v('inRoute') + '"></div>' +
+            '</div>'
+          );
+        }
+
+        if (cat === 'stay') {
+          return (
+            '<div class="form-group"><label class="form-label">숙소명</label><input type="text" class="form-input" name="title" placeholder="예: 신주쿠 그레이서리 호텔" value="' + v('title') + '" required></div>' +
+            '<div class="form-group"><label class="form-label">예약번호</label><input type="text" class="form-input" name="code" placeholder="예: AGD-998120" value="' + v('code') + '"></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">체크인 날짜</label><input type="date" class="form-input" name="checkInDate" value="' + v('checkInDate', start) + '"></div>' +
+              '<div class="form-group"><label class="form-label">체크인 시간</label><input type="time" class="form-input" name="checkInTime" value="' + v('checkInTime', '15:00') + '"></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">체크아웃 날짜</label><input type="date" class="form-input" name="checkOutDate" value="' + v('checkOutDate', end) + '"></div>' +
+              '<div class="form-group"><label class="form-label">체크아웃 시간</label><input type="time" class="form-input" name="checkOutTime" value="' + v('checkOutTime', '11:00') + '"></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label">현지 주소 (주소 크게 보기 연동)</label><input type="text" class="form-input" name="address" placeholder="예: 1-19-1 Kabukicho, Shinjuku-ku, Tokyo" value="' + v('address') + '"></div>' +
+            '<div class="form-group"><label class="form-label">객실 / 조식 메모</label><input type="text" class="form-input" name="memo" placeholder="예: 더블룸, 금연, 조식 포함" value="' + v('memo') + '"></div>'
+          );
+        }
+
+        if (cat === 'transport') {
+          return (
+            '<div class="form-group"><label class="form-label">교통 / 패스명</label><input type="text" class="form-input" name="title" placeholder="예: 게이세이 스카이라이너" value="' + v('title') + '" required></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">예약번호</label><input type="text" class="form-input" name="code" placeholder="예: SKY-4421" value="' + v('code') + '"></div>' +
+              '<div class="form-group"><label class="form-label">이용 날짜</label><input type="date" class="form-input" name="date" value="' + v('date', start) + '"></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">출발시간</label><input type="time" class="form-input" name="depTime" value="' + v('depTime', '12:15') + '"></div>' +
+              '<div class="form-group"><label class="form-label">도착시간</label><input type="time" class="form-input" name="arrTime" value="' + v('arrTime', '13:00') + '"></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label">노선 / 수령처</label><input type="text" class="form-input" name="route" placeholder="예: 나리타공항 T1 → 게이세이 우에노역" value="' + v('route') + '"></div>' +
+            '<div class="form-group"><label class="form-label">좌석 / 메모</label><input type="text" class="form-input" name="memo" placeholder="예: 3호차 5A, QR교환" value="' + v('memo') + '"></div>'
+          );
+        }
+
+        if (cat === 'tour') {
+          return (
+            '<div class="form-group"><label class="form-label">투어 / 티켓명</label><input type="text" class="form-input" name="title" placeholder="예: 시부야 스카이 전망대" value="' + v('title') + '" required></div>' +
+            '<div class="form-group"><label class="form-label">예약번호</label><input type="text" class="form-input" name="code" placeholder="예: TKT-77821" value="' + v('code') + '"></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">이용 날짜</label><input type="date" class="form-input" name="date" value="' + v('date', start) + '"></div>' +
+              '<div class="form-group"><label class="form-label">입장 / 시작 시간</label><input type="time" class="form-input" name="time" value="' + v('time', '17:30') + '"></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label">장소 / 주소</label><input type="text" class="form-input" name="address" placeholder="예: Shibuya Scramble Square 14F" value="' + v('address') + '"></div>' +
+            '<div class="form-group"><label class="form-label">인원 / 이용 메모</label><input type="text" class="form-input" name="memo" placeholder="예: 성인 2명, 일몰 타임슬롯" value="' + v('memo') + '"></div>'
+          );
+        }
+
+        return (
+          '<div class="form-group"><label class="form-label">식당 / 예약명</label><input type="text" class="form-input" name="title" placeholder="예: 긴자 스시 오마카세" value="' + v('title') + '" required></div>' +
+          '<div class="form-group"><label class="form-label">예약번호</label><input type="text" class="form-input" name="code" placeholder="예: RSV-2026" value="' + v('code') + '"></div>' +
+          '<div class="form-row">' +
+            '<div class="form-group"><label class="form-label">예약 날짜</label><input type="date" class="form-input" name="date" value="' + v('date', start) + '"></div>' +
+            '<div class="form-group"><label class="form-label">예약 시간</label><input type="time" class="form-input" name="time" value="' + v('time', '19:00') + '"></div>' +
+          '</div>' +
+          '<div class="form-group"><label class="form-label">장소 / 주소</label><input type="text" class="form-input" name="address" placeholder="예: Ginza 6-chome, Chuo-ku" value="' + v('address') + '"></div>' +
+          '<div class="form-group"><label class="form-label">인원 / 요청 메모</label><input type="text" class="form-input" name="memo" placeholder="예: 2명 카운터석" value="' + v('memo') + '"></div>'
+        );
+      }
+
+      function openBookingModal(editId) {
+        var trip = getActiveTrip();
+        if (!trip) return;
+        var item = editId ? (trip.bookings || []).find(function (b) { return b.id === editId; }) : null;
+        var currentCat = item ? item.category : 'flight';
+        var currentImage = item ? (item.image || '') : '';
+        var syncDefault = item ? item.syncToItinerary !== false : true;
+
+        var catOpts = Object.keys(BOOKING_CATS).map(function (k) {
+          return '<option value="' + k + '" ' + (currentCat === k ? 'selected' : '') + '>' + BOOKING_CATS[k].icon + ' ' + BOOKING_CATS[k].label + '</option>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header"><span class="modal-title">' + (item ? '예약·바우처 수정' : '예약·바우처 추가') + '</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<form id="form-booking">' +
+            '<div class="form-group"><label class="form-label">카테고리 선택 (입력 항목 자동 변경)</label><select class="form-select" name="category" id="booking-cat-select">' + catOpts + '</select></div>' +
+            '<div id="booking-dynamic-fields">' + buildBookingDynamicFields(currentCat, item, trip) + '</div>' +
+            '<div class="form-group"><label class="form-label">바우처 / QR 이미지 첨부</label><input type="file" accept="image/*" class="form-input" id="booking-img-file"><div id="booking-img-preview" style="margin-top:8px;">' + (currentImage ? '<img src="' + currentImage + '" style="height:60px; border-radius:8px; border:1px solid var(--border-tint);">' : '') + '</div></div>' +
+            '<label class="sync-toggle-row">' +
+              '<div><div style="font-size:13px; font-weight:800; color:var(--badge-text);">일정 메뉴에 자동 반영</div><div style="font-size:11px; color:var(--text-muted);">해당 날짜의 타임라인에 시간순으로 자동 등록됩니다.</div></div>' +
+              '<input type="checkbox" name="syncToItinerary" ' + (syncDefault ? 'checked' : '') + '>' +
+            '</label>' +
+            '<div class="modal-footer"><button type="button" class="btn btn-outline" data-action="close-modal">취소</button><button type="submit" class="btn btn-primary">저장</button></div>' +
+          '</form>'
+        );
+
+        document.getElementById('booking-cat-select').addEventListener('change', function (e) {
+          currentCat = e.target.value;
+          document.getElementById('booking-dynamic-fields').innerHTML = buildBookingDynamicFields(currentCat, item && item.category === currentCat ? item : null, trip);
+        });
+
+        document.getElementById('booking-img-file').addEventListener('change', async function (e) {
+          var file = e.target.files[0];
+          if (!file) return;
+          try {
+            currentImage = await compressImage(file, 1000, 0.78);
+            document.getElementById('booking-img-preview').innerHTML = '<img src="' + currentImage + '" style="height:60px; border-radius:8px; border:1px solid var(--border-tint);">';
+          } catch (err) {
+            showToast('이미지를 불러오지 못했습니다.');
+          }
+        });
+
+        document.getElementById('form-booking').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var fd = new FormData(e.target);
+          if (!trip.bookings) trip.bookings = [];
+
+          var payload = {
+            id: item ? item.id : uid(),
+            category: fd.get('category'),
+            title: String(fd.get('title') || '').trim(),
+            code: String(fd.get('code') || '').trim(),
+            memo: String(fd.get('memo') || '').trim(),
+            address: String(fd.get('address') || '').trim(),
+            outFlightNo: String(fd.get('outFlightNo') || '').trim(),
+            outDate: fd.get('outDate') || '',
+            outDepTime: fd.get('outDepTime') || '',
+            outArrTime: fd.get('outArrTime') || '',
+            outRoute: String(fd.get('outRoute') || '').trim(),
+            inFlightNo: String(fd.get('inFlightNo') || '').trim(),
+            inDate: fd.get('inDate') || '',
+            inDepTime: fd.get('inDepTime') || '',
+            inArrTime: fd.get('inArrTime') || '',
+            inRoute: String(fd.get('inRoute') || '').trim(),
+            checkInDate: fd.get('checkInDate') || '',
+            checkInTime: fd.get('checkInTime') || '',
+            checkOutDate: fd.get('checkOutDate') || '',
+            checkOutTime: fd.get('checkOutTime') || '',
+            date: fd.get('date') || '',
+            depTime: fd.get('depTime') || '',
+            arrTime: fd.get('arrTime') || '',
+            route: String(fd.get('route') || '').trim(),
+            time: fd.get('time') || '',
+            image: currentImage,
+            syncToItinerary: fd.get('syncToItinerary') === 'on'
+          };
+
+          if (item) {
+            Object.assign(item, payload);
+            syncBookingToItinerary(trip, item);
+          } else {
+            trip.bookings.push(payload);
+            syncBookingToItinerary(trip, payload);
+          }
+
+          await persistState();
+          closeModal();
+          renderApp();
+          showToast(payload.syncToItinerary ? '예약이 저장되고 일정에 자동 반영되었습니다.' : '예약이 저장되었습니다.');
+        });
+      }
+
+      function openItineraryModal(editId) {
+        var trip = getActiveTrip();
+        if (!trip) return;
+        var item = editId ? (trip.itineraries || []).find(function (i) { return i.id === editId; }) : null;
+        var catOptions = Object.keys(ITINERARY_CATS).map(function (k) {
+          return '<option value="' + k + '" ' + (item && item.category === k ? 'selected' : '') + '>' + ITINERARY_CATS[k].icon + ' ' + ITINERARY_CATS[k].label + '</option>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header"><span class="modal-title">' + (item ? '일정 수정' : 'Day ' + (state.selectedDayIndex + 1) + ' 일정 추가') + '</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<form id="form-itinerary">' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">시간</label><input type="time" class="form-input" name="time" value="' + escapeHtml(item ? item.time : '10:00') + '" required></div>' +
+              '<div class="form-group"><label class="form-label">카테고리</label><select class="form-select" name="category">' + catOptions + '</select></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label">장소명</label><input type="text" class="form-input" name="place" placeholder="예: 시부야 스카이" value="' + escapeHtml(item ? item.place : '') + '" required></div>' +
+            '<div class="form-group"><label class="form-label">다음 장소 이동 수단·시간 (선택)</label><input type="text" class="form-input" name="transit" placeholder="예: 도보 10분" value="' + escapeHtml(item ? item.transit : '') + '"></div>' +
+            '<div class="form-group"><label class="form-label">메모 (선택)</label><textarea class="form-textarea" name="memo" rows="2">' + escapeHtml(item ? item.memo : '') + '</textarea></div>' +
+            '<div class="modal-footer"><button type="button" class="btn btn-outline" data-action="close-modal">취소</button><button type="submit" class="btn btn-primary">저장</button></div>' +
+          '</form>'
+        );
+
+        document.getElementById('form-itinerary').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var fd = new FormData(e.target);
+          if (!trip.itineraries) trip.itineraries = [];
+          if (item) {
+            item.time = fd.get('time');
+            item.category = fd.get('category');
+            item.place = String(fd.get('place') || '').trim();
+            item.transit = String(fd.get('transit') || '').trim();
+            item.memo = String(fd.get('memo') || '').trim();
+          } else {
+            trip.itineraries.push({
+              id: uid(),
+              dayIndex: state.selectedDayIndex,
+              time: fd.get('time'),
+              category: fd.get('category'),
+              place: String(fd.get('place') || '').trim(),
+              transit: String(fd.get('transit') || '').trim(),
+              memo: String(fd.get('memo') || '').trim(),
+              done: false
+            });
+          }
+          sortItineraries(trip);
+          await persistState();
+          closeModal();
+          renderApp();
+          showToast(item ? '일정이 수정되었습니다.' : '일정이 추가되었습니다.');
+        });
+      }
+
+      function openExpenseModal(editId) {
+        var trip = getActiveTrip();
+        if (!trip) return;
+        var days = getTripDays(trip);
+        var item = editId ? (trip.expenses || []).find(function (e) { return e.id === editId; }) : null;
+        var cur = trip.currency || 'KRW';
+        var rate = Number(trip.exchangeRate) || 1;
+
+        var dayOpts = days.map(function (d) {
+          return '<option value="' + d.index + '" ' + ((item ? item.dayIndex : state.selectedDayIndex) === d.index ? 'selected' : '') + '>Day ' + d.dayNum + ' (' + escapeHtml(d.shortDate) + ')</option>';
+        }).join('');
+
+        var catOpts = Object.keys(EXPENSE_CATS).map(function (k) {
+          return '<option value="' + k + '" ' + (item && item.category === k ? 'selected' : '') + '>' + EXPENSE_CATS[k] + '</option>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header"><span class="modal-title">' + (item ? '지출 수정' : '지출 추가') + '</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<form id="form-expense">' +
+            '<div class="form-group"><label class="form-label">내역</label><input type="text" class="form-input" name="title" placeholder="예: 라멘 점심" value="' + escapeHtml(item ? item.title : '') + '" required></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">날짜</label><select class="form-select" name="dayIndex">' + dayOpts + '</select></div>' +
+              '<div class="form-group"><label class="form-label">카테고리</label><select class="form-select" name="category">' + catOpts + '</select></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">결제수단</label><select class="form-select" name="method"><option value="card" ' + (!item || item.method === 'card' ? 'selected' : '') + '>카드</option><option value="cash" ' + (item && item.method === 'cash' ? 'selected' : '') + '>현금</option></select></div>' +
+              '<div class="form-group"><label class="form-label">입력 통화</label><select class="form-select" id="exp-input-mode">' + (cur !== 'KRW' ? '<option value="local">' + escapeHtml(cur) + ' (현지 통화)</option>' : '') + '<option value="krw">KRW (원화)</option></select></div>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" id="exp-amount-label">금액 (' + (cur !== 'KRW' ? escapeHtml(cur) : 'KRW') + ')</label>' +
+              '<input type="number" step="any" class="form-input" id="exp-amount-input" value="' + (item ? (cur !== 'KRW' ? item.localAmount : item.krwAmount) : '') + '" placeholder="0" required>' +
+              '<div id="exp-converted-preview" style="font-size:12px; color:var(--badge-text); font-weight:700; margin-top:6px;"></div>' +
+            '</div>' +
+            '<div class="modal-footer"><button type="button" class="btn btn-outline" data-action="close-modal">취소</button><button type="submit" class="btn btn-primary">저장</button></div>' +
+          '</form>'
+        );
+
+        var modeSel = document.getElementById('exp-input-mode');
+        var amtInput = document.getElementById('exp-amount-input');
+        var amtLabel = document.getElementById('exp-amount-label');
+        var preview = document.getElementById('exp-converted-preview');
+
+        function updatePreview() {
+          var val = parseFloat(amtInput.value) || 0;
+          if (modeSel.value === 'local') {
+            amtLabel.textContent = '금액 (' + cur + ')';
+            preview.textContent = '원화 환산: 약 ' + formatNumber(val * rate) + '원 (환율 ' + rate + ')';
+          } else {
+            amtLabel.textContent = '금액 (KRW)';
+            preview.textContent = cur !== 'KRW' ? '현지 통화 환산: 약 ' + formatNumber(val / rate) + ' ' + cur : '';
+          }
+        }
+        modeSel.addEventListener('change', updatePreview);
+        amtInput.addEventListener('input', updatePreview);
+        updatePreview();
+
+        document.getElementById('form-expense').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var fd = new FormData(e.target);
+          var rawVal = parseFloat(amtInput.value) || 0;
+          var localAmount = 0;
+          var krwAmount = 0;
+          if (modeSel.value === 'local') {
+            localAmount = rawVal;
+            krwAmount = Math.round(rawVal * rate);
+          } else {
+            krwAmount = Math.round(rawVal);
+            localAmount = cur !== 'KRW' ? Math.round((rawVal / rate) * 100) / 100 : 0;
+          }
+          if (!trip.expenses) trip.expenses = [];
+          var payload = {
+            id: item ? item.id : uid(),
+            dayIndex: Number(fd.get('dayIndex')),
+            title: String(fd.get('title') || '').trim(),
+            category: fd.get('category'),
+            method: fd.get('method'),
+            localAmount: localAmount,
+            krwAmount: krwAmount
+          };
+          if (item) Object.assign(item, payload);
+          else trip.expenses.push(payload);
+          await persistState();
+          closeModal();
+          renderApp();
+          showToast(item ? '지출이 수정되었습니다.' : '지출이 추가되었습니다.');
+        });
+      }
+
+      function openPackingModal() {
+        var trip = getActiveTrip();
+        if (!trip) return;
+        var catOpts = Object.keys(PACKING_CATS).map(function (k) {
+          return '<option value="' + k + '">' + PACKING_CATS[k] + '</option>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header"><span class="modal-title">준비물 추가</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<form id="form-packing">' +
+            '<div class="form-group"><label class="form-label">카테고리</label><select class="form-select" name="category">' + catOpts + '</select></div>' +
+            '<div class="form-group"><label class="form-label">항목명</label><input type="text" class="form-input" name="name" placeholder="예: 여권, 보조배터리" required></div>' +
+            '<div class="modal-footer"><button type="button" class="btn btn-outline" data-action="close-modal">취소</button><button type="submit" class="btn btn-primary">추가</button></div>' +
+          '</form>'
+        );
+
+        document.getElementById('form-packing').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var fd = new FormData(e.target);
+          if (!trip.packing) trip.packing = [];
+          trip.packing.push({
+            id: uid(),
+            category: fd.get('category'),
+            name: String(fd.get('name') || '').trim(),
+            checked: false
+          });
+          await persistState();
+          closeModal();
+          renderApp();
+          showToast('준비물이 추가되었습니다.');
+        });
+      }
+
+      function openTripModal(editId) {
+        var trip = editId ? state.trips.find(function (t) { return t.id === editId; }) : null;
+        var todayStr = formatDateStr(new Date());
+
+        openModal(
+          '<div class="modal-header"><span class="modal-title">' + (trip ? '여행 정보 수정' : '새 여행 추가') + '</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<form id="form-trip">' +
+            '<div class="form-group"><label class="form-label">여행명</label><input type="text" class="form-input" name="title" placeholder="예: 타이베이 3박 4일" value="' + escapeHtml(trip ? trip.title : '') + '" required></div>' +
+            '<div class="form-group"><label class="form-label">목적지</label><input type="text" class="form-input" name="destination" placeholder="예: 대만 타이베이" value="' + escapeHtml(trip ? (trip.destination || '') : '') + '"></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">출발일</label><input type="date" class="form-input" name="startDate" value="' + escapeHtml(trip ? trip.startDate : todayStr) + '" required></div>' +
+              '<div class="form-group"><label class="form-label">종료일</label><input type="date" class="form-input" name="endDate" value="' + escapeHtml(trip ? trip.endDate : todayStr) + '" required></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label">현지 통화</label><input type="text" class="form-input" name="currency" placeholder="JPY, TWD, USD" value="' + escapeHtml(trip ? trip.currency : 'JPY') + '" required></div>' +
+              '<div class="form-group"><label class="form-label">환율 (1단위당 원)</label><input type="number" step="any" class="form-input" name="exchangeRate" value="' + (trip ? trip.exchangeRate : 9.1) + '" required></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label">총 예산 (KRW)</label><input type="number" class="form-input" name="budget" value="' + (trip ? trip.budget : 1000000) + '" required></div>' +
+            '<div class="modal-footer"><button type="button" class="btn btn-outline" data-action="close-modal">취소</button><button type="submit" class="btn btn-primary">저장</button></div>' +
+          '</form>'
+        );
+
+        document.getElementById('form-trip').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var fd = new FormData(e.target);
+          var startDate = fd.get('startDate');
+          var endDate = fd.get('endDate') < startDate ? startDate : fd.get('endDate');
+
+          if (trip) {
+            trip.title = String(fd.get('title') || '').trim();
+            trip.destination = String(fd.get('destination') || '').trim();
+            trip.startDate = startDate;
+            trip.endDate = endDate;
+            trip.currency = String(fd.get('currency') || 'KRW').trim().toUpperCase();
+            trip.exchangeRate = parseFloat(fd.get('exchangeRate')) || 1;
+            trip.budget = parseInt(fd.get('budget'), 10) || 0;
+          } else {
+            var newTrip = {
+              id: uid(),
+              title: String(fd.get('title') || '').trim(),
+              destination: String(fd.get('destination') || '').trim(),
+              coverType: 'preset',
+              coverPreset: 'theme-sig',
+              coverImage: '',
+              startDate: startDate,
+              endDate: endDate,
+              currency: String(fd.get('currency') || 'KRW').trim().toUpperCase(),
+              exchangeRate: parseFloat(fd.get('exchangeRate')) || 1,
+              budget: parseInt(fd.get('budget'), 10) || 0,
+              itineraries: [],
+              expenses: [],
+              bookings: [],
+              packing: []
+            };
+            state.trips.push(newTrip);
+            state.activeTripId = newTrip.id;
+            state.selectedDayIndex = 0;
+          }
+          await persistState();
+          closeModal();
+          renderApp();
+          showToast(trip ? '여행 정보가 수정되었습니다.' : '새 여행이 추가되었습니다.');
+        });
+      }
+
+      /* ==========================================================================
+         9. 인쇄 / PDF 및 JSON 백업·복원
+         ========================================================================== */
+      function printCurrentTrip() {
+        var trip = getActiveTrip();
+        if (!trip) return;
+        var days = getTripDays(trip);
+        var totalSpent = (trip.expenses || []).reduce(function (s, e) { return s + (Number(e.krwAmount) || 0); }, 0);
+
+        var html =
+          '<div class="print-title">' + escapeHtml(trip.title) + '</div>' +
+          '<div class="print-meta">' +
+            '<span><strong>기간:</strong> ' + formatDotDate(trip.startDate) + ' ~ ' + formatDotDate(trip.endDate) + '</span>' +
+            '<span><strong>예산:</strong> ' + formatNumber(trip.budget) + '원</span>' +
+            '<span><strong>지출:</strong> ' + formatNumber(totalSpent) + '원</span>' +
+          '</div>' +
+          '<div class="print-section"><h2>일자별 일정표</h2>';
+
+        days.forEach(function (d) {
+          var items = (trip.itineraries || []).filter(function (i) { return i.dayIndex === d.index; });
+          html += '<p style="font-weight:700; margin:8px 0 4px;">Day ' + d.dayNum + ' (' + escapeHtml(d.shortDate) + ')</p>';
+          if (!items.length) {
+            html += '<p style="color:#666; margin-bottom:8px;">일정 없음</p>';
+          } else {
+            html += '<table class="print-table"><thead><tr><th style="width:65px;">시간</th><th style="width:70px;">분류</th><th>장소 및 메모</th><th style="width:100px;">이동</th></tr></thead><tbody>';
+            items.forEach(function (i) {
+              var cat = ITINERARY_CATS[i.category] ? ITINERARY_CATS[i.category].label : '';
+              html += '<tr><td>' + escapeHtml(i.time) + '</td><td>' + cat + '</td><td><strong>' + escapeHtml(i.place) + '</strong>' + (i.memo ? '<br>' + escapeHtml(i.memo) : '') + '</td><td>' + escapeHtml(i.transit) + '</td></tr>';
+            });
+            html += '</tbody></table>';
+          }
+        });
+        html += '</div>';
+
+        if ((trip.bookings || []).length) {
+          html += '<div class="print-section"><h2>예약·바우처</h2><table class="print-table"><thead><tr><th>구분</th><th>제목</th><th>상세 정보</th><th>예약번호 / 주소</th></tr></thead><tbody>';
+          trip.bookings.forEach(function (b) {
+            var cat = BOOKING_CATS[b.category] ? BOOKING_CATS[b.category].label : '';
+            var detail = b.category === 'flight'
+              ? '가는편: ' + escapeHtml(b.outFlightNo) + ' ' + escapeHtml(b.outDepTime) + '→' + escapeHtml(b.outArrTime) + (b.inFlightNo ? '<br>오는편: ' + escapeHtml(b.inFlightNo) + ' ' + escapeHtml(b.inDepTime) + '→' + escapeHtml(b.inArrTime) : '')
+              : (b.category === 'stay' ? 'IN ' + formatDotDate(b.checkInDate) + ' / OUT ' + formatDotDate(b.checkOutDate) : formatDotDate(b.date) + ' ' + escapeHtml(b.depTime || b.time || ''));
+            html += '<tr><td>' + cat + '</td><td>' + escapeHtml(b.title) + '</td><td>' + detail + '</td><td>' + (b.code ? '번호: ' + escapeHtml(b.code) + '<br>' : '') + escapeHtml(b.address || b.route || '') + '</td></tr>';
+          });
+          html += '</tbody></table></div>';
+        }
+
+        document.getElementById('print-area').innerHTML = html;
+        window.print();
+      }
+
+      function exportAllJSON() {
+        var payload = {
+          version: 4,
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          activeTripId: state.activeTripId,
+          trips: state.trips
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'yeojeong-backup-' + formatDateStr(new Date()) + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON 백업 파일이 다운로드되었습니다.');
+      }
+
+      async function importAllJSON(file) {
+        try {
+          var text = await file.text();
+          var data = JSON.parse(text);
+          if (!Array.isArray(data.trips)) throw new Error('invalid');
+          state.trips = data.trips;
+          state.activeTripId = data.activeTripId || (data.trips[0] ? data.trips[0].id : null);
+          state.theme = data.theme || 'cobalt';
+          applyTheme(state.theme);
+          await persistState();
+          renderApp();
+          showToast('백업 데이터가 복원되었습니다.');
+        } catch (err) {
+          showToast('올바른 JSON 백업 파일이 아닙니다.');
+        }
+      }
+
+      /* ==========================================================================
+         10. 전역 이벤트 위임
+         ========================================================================== */
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeTab = btn.dataset.tab;
+            renderApp();
+            window.scrollTo(0, 0);
+          });
+        });
+
+        document.getElementById('fab-add').addEventListener('click', function () {
+          if (state.activeTab === 'itinerary') openItineraryModal();
+          else if (state.activeTab === 'wallet') openExpenseModal();
+          else if (state.activeTab === 'archive') {
+            if (state.archiveSubTab === 'bookings') openBookingModal();
+            else openPackingModal();
+          }
+        });
+
+        document.getElementById('modal-backdrop').addEventListener('click', function (e) {
+          if (e.target.id === 'modal-backdrop') closeModal();
+        });
+
+        document.getElementById('btn-close-fullscreen').addEventListener('click', closeFullscreen);
+
+        document.getElementById('json-import-input').addEventListener('change', function (e) {
+          var file = e.target.files[0];
+          if (file) importAllJSON(file);
+          e.target.value = '';
+        });
+
+        document.addEventListener('click', async function (e) {
+          if (e.target.closest('[data-stop]')) return;
+          var target = e.target.closest('[data-action]');
+          if (!target) return;
+          var action = target.dataset.action;
+          var trip = getActiveTrip();
+
+          switch (action) {
+            case 'close-modal':
+              closeModal();
+              break;
+            case 'open-trip-switcher':
+              openTripSwitcherModal();
+              break;
+            case 'open-cover-modal':
+              openCoverModal();
+              break;
+            case 'select-cover-preset':
+              if (trip) {
+                trip.coverType = 'preset';
+                trip.coverPreset = target.dataset.preset;
+                await persistState();
+                closeModal();
+                renderApp();
+                showToast('표지가 변경되었습니다.');
+              }
+              break;
+            case 'quick-add-itinerary':
+              openItineraryModal();
+              break;
+            case 'quick-add-expense':
+              openExpenseModal();
+              break;
+            case 'quick-stay-address': {
+              var stay = trip && ((trip.bookings || []).find(function (b) { return b.category === 'stay' && b.address; }) || (trip.bookings || []).find(function (b) { return b.address; }));
+              if (stay) {
+                openFullscreen('<div class="big-address-text">' + escapeHtml(stay.address) + '</div><div class="big-address-sub">' + escapeHtml(stay.title) + '</div>');
+              } else {
+                showToast('등록된 숙소 현지 주소가 없습니다.');
+              }
+              break;
+            }
+            case 'go-tab':
+              state.activeTab = target.dataset.tab;
+              renderApp();
+              window.scrollTo(0, 0);
+              break;
+            case 'select-day':
+              state.selectedDayIndex = Number(target.dataset.index);
+              renderApp();
+              break;
+            case 'open-linked-booking':
+              state.activeTab = 'archive';
+              state.archiveSubTab = 'bookings';
+              renderApp();
+              openBookingModal(target.dataset.bookingId);
+              break;
+            case 'toggle-itinerary-done': {
+              var item = trip && trip.itineraries.find(function (i) { return i.id === target.dataset.id; });
+              if (item) {
+                item.done = !item.done;
+                await persistState();
+                renderApp();
+              }
+              break;
+            }
+            case 'move-itinerary': {
+              if (!trip) break;
+              var id = target.dataset.id;
+              var dir = Number(target.dataset.dir);
+              var dayItems = trip.itineraries.filter(function (i) { return i.dayIndex === state.selectedDayIndex; });
+              var idx = dayItems.findIndex(function (i) { return i.id === id; });
+              var swapIdx = idx + dir;
+              if (swapIdx >= 0 && swapIdx < dayItems.length) {
+                var a = trip.itineraries.indexOf(dayItems[idx]);
+                var b = trip.itineraries.indexOf(dayItems[swapIdx]);
+                var tmp = trip.itineraries[a];
+                trip.itineraries[a] = trip.itineraries[b];
+                trip.itineraries[b] = tmp;
+                await persistState();
+                renderApp();
+              }
+              break;
+            }
+            case 'edit-itinerary':
+              openItineraryModal(target.dataset.id);
+              break;
+            case 'delete-itinerary':
+              openConfirmModal('일정 삭제', '이 일정을 삭제하시겠습니까?', async function () {
+                trip.itineraries = trip.itineraries.filter(function (i) { return i.id !== target.dataset.id; });
+                await persistState();
+                renderApp();
+                showToast('일정이 삭제되었습니다.');
+              });
+              break;
+            case 'edit-expense':
+              openExpenseModal(target.dataset.id);
+              break;
+            case 'delete-expense':
+              openConfirmModal('지출 삭제', '이 지출 내역을 삭제하시겠습니까?', async function () {
+                trip.expenses = trip.expenses.filter(function (ex) { return ex.id !== target.dataset.id; });
+                await persistState();
+                renderApp();
+                showToast('지출이 삭제되었습니다.');
+              });
+              break;
+            case 'switch-archive':
+              state.archiveSubTab = target.dataset.sub;
+              renderApp();
+              break;
+            case 'copy-text':
+              copyText(target.dataset.text || '');
+              break;
+            case 'show-big-address':
+              openFullscreen('<div class="big-address-text">' + escapeHtml(target.dataset.text) + '</div><div class="big-address-sub">' + escapeHtml(target.dataset.sub) + '</div>');
+              break;
+            case 'view-image': {
+              var bk = trip && trip.bookings.find(function (x) { return x.id === target.dataset.id; });
+              if (bk && bk.image) openFullscreen('<img src="' + bk.image + '" class="fullscreen-img" alt="바우처">');
+              break;
+            }
+            case 'edit-booking':
+              openBookingModal(target.dataset.id);
+              break;
+            case 'delete-booking':
+              openConfirmModal('예약 삭제', '이 예약과 연동된 일정 카드도 함께 삭제됩니다. 계속하시겠습니까?', async function () {
+                var delId = target.dataset.id;
+                trip.bookings = trip.bookings.filter(function (b) { return b.id !== delId; });
+                removeLinkedItineraries(trip, delId);
+                await persistState();
+                renderApp();
+                showToast('예약 및 연동 일정이 삭제되었습니다.');
+              });
+              break;
+            case 'toggle-packing': {
+              var p = trip && trip.packing.find(function (x) { return x.id === target.dataset.id; });
+              if (p) {
+                p.checked = !p.checked;
+                await persistState();
+                renderApp();
+              }
+              break;
+            }
+            case 'delete-packing':
+              if (trip) {
+                trip.packing = trip.packing.filter(function (x) { return x.id !== target.dataset.id; });
+                await persistState();
+                renderApp();
+              }
+              break;
+            case 'new-trip':
+              openTripModal();
+              break;
+            case 'new-trip-from-modal':
+              closeModal();
+              openTripModal();
+              break;
+            case 'edit-trip':
+              openTripModal(target.dataset.id);
+              break;
+            case 'switch-trip':
+            case 'switch-trip-modal':
+              state.activeTripId = target.dataset.id;
+              state.selectedDayIndex = 0;
+              await persistState();
+              if (action === 'switch-trip-modal') closeModal();
+              renderApp();
+              showToast('여행이 전환되었습니다.');
+              break;
+            case 'delete-trip':
+              openConfirmModal('여행 삭제', '이 여행의 모든 데이터가 삭제됩니다. 계속하시겠습니까?', async function () {
+                var delId = target.dataset.id;
+                state.trips = state.trips.filter(function (t) { return t.id !== delId; });
+                if (state.activeTripId === delId) {
+                  state.activeTripId = state.trips[0] ? state.trips[0].id : null;
+                }
+                await persistState();
+                renderApp();
+                showToast('여행이 삭제되었습니다.');
+              });
+              break;
+            case 'set-theme':
+              applyTheme(target.dataset.theme);
+              await persistState();
+              renderApp();
+              showToast('테마 컬러가 변경되었습니다.');
+              break;
+            case 'print-trip':
+              printCurrentTrip();
+              break;
+            case 'export-json':
+              exportAllJSON();
+              break;
+            case 'import-json':
+              document.getElementById('json-import-input').click();
+              break;
+          }
+        });
+      }
+
+      /* ==========================================================================
+         11. 안전한 초기화 (즉시 동기 렌더링 후 비동기 저장소 동기화)
+         ========================================================================== */
+      async function boot() {
+        try {
+          applyTheme(state.theme);
+          bindEvents();
+          renderApp();
+        } catch (err) {
+          var main = document.getElementById('main-content');
+          if (main) main.innerHTML = '<div class="empty-state"><strong>초기화 중 오류가 발생했습니다.</strong></div>';
+          return;
+        }
+
+        try {
+          await Storage.init();
+          var saved = await Storage.load();
+          if (saved && Array.isArray(saved.trips) && saved.trips.length > 0) {
+            state.trips = saved.trips;
+            state.activeTripId = saved.trips.some(function (t) { return t.id === saved.activeTripId; })
+              ? saved.activeTripId
+              : saved.trips[0].id;
+            applyTheme(saved.theme || 'cobalt');
+            renderApp();
+          } else {
+            await persistState();
+          }
+        } catch (err) {
+          // 저장소 접근 제한 환경에서도 인메모리 상태로 정상 동작
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
