@@ -1,0 +1,17 @@
+{
+  "name": "여정 - 여행 계획 & 트래블 월렛",
+  "short_name": "여정",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EFF6FF",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "icon_travel.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
