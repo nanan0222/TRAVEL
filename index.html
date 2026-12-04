@@ -2385,7 +2385,7 @@
             '<div class="progress-track"><div class="progress-fill" style="width:' + packPct + '%;"></div></div>' +
           '</section>' +
 
-          '<div class="section-title"><span>내 여행 컬렉션 (' + state.trips.length + ')</span></div>' +
+          '<div class="section-title"><span>내 여행 컬렉션 (' + state.trips.length + ')</span><button type="button" class="btn btn-sm btn-secondary" data-action="open-ai-import">✨ 제미나이 가져오기</button></div>' +
           '<div class="collection-scroll">' +
             collectionHtml +
             '<button type="button" class="collection-add-card" data-action="new-trip">' +
@@ -2716,6 +2716,7 @@
           '<div class="section-title"><span>표지 & 인쇄 / 백업</span></div>' +
           '<div class="card" style="display:flex; flex-direction:column; gap:10px;">' +
             '<button type="button" class="btn btn-secondary" data-action="open-cover-modal" ' + (!trip ? 'disabled' : '') + '>현재 여행 표지 디자인 변경</button>' +
+            '<button type="button" class="btn btn-secondary" data-action="open-ai-import">✨ 제미나이 여행 계획 가져오기 (붙여넣기)</button>' +
             '<button type="button" class="btn btn-primary" data-action="print-trip" ' + (!trip ? 'disabled' : '') + '>현재 여행 일정표 인쇄 / PDF 저장</button>' +
             '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
               '<button type="button" class="btn btn-outline" data-action="export-json">JSON 백업</button>' +
@@ -3236,6 +3237,207 @@
         });
       }
 
+
+      var AI_IMPORT_PROMPT = [
+        '방금 짠 여행 계획을 "여정" 앱에 바로 넣을 수 있도록 아래 JSON 형식의 코드 블록으로만 출력해 줘. 설명은 빼고 JSON만 줘.',
+        '',
+        '{',
+        '  "title": "여행 제목 (예: 대만 타이중·타이난 4박 5일)",',
+        '  "destination": "목적지 (예: 대만 타이중·타이난)",',
+        '  "startDate": "YYYY-MM-DD",',
+        '  "endDate": "YYYY-MM-DD",',
+        '  "currency": "현지 통화 코드 (예: TWD, JPY, USD, KRW)",',
+        '  "exchangeRate": 43,',
+        '  "budget": 1500000,',
+        '  "itineraries": [',
+        '    {',
+        '      "dayIndex": 0,',
+        '      "time": "10:00",',
+        '      "category": "sightseeing | food | cafe | transport | flight | stay | shopping 중 택1",',
+        '      "place": "장소명",',
+        '      "memo": "핵심 메모",',
+        '      "transit": "다음 장소 이동 수단·시간 (예: 도보 10분, 택시 15분)"',
+        '    }',
+        '  ],',
+        '  "bookings": [',
+        '    {',
+        '      "category": "stay | flight | transport | tour | dining 중 택1",',
+        '      "title": "예약명 (예: 체크인타이중라이라이 호텔)",',
+        '      "code": "예약번호 (없으면 빈 문자열)",',
+        '      "address": "현지 주소 (없으면 빈 문자열)",',
+        '      "date": "YYYY-MM-DD",',
+        '      "time": "15:00",',
+        '      "checkInDate": "숙소인 경우 YYYY-MM-DD",',
+        '      "checkInTime": "15:00",',
+        '      "checkOutDate": "숙소인 경우 YYYY-MM-DD",',
+        '      "checkOutTime": "11:00",',
+        '      "memo": "메모",',
+        '      "syncToItinerary": false',
+        '    }',
+        '  ],',
+        '  "packing": [',
+        '    { "category": "essential | clothes | tech | health | etc 중 택1", "name": "준비물 이름" }',
+        '  ]',
+        '}',
+        '',
+        '주의: dayIndex는 1일차가 0, 2일차가 1 순서로 넣어줘. 모든 일정은 itineraries에 넣고 bookings의 syncToItinerary는 false로 해줘.'
+      ].join('\n');
+
+      function normalizeImportedTrip(raw) {
+        var todayStr = formatDateStr(new Date());
+        var startDate = (raw.startDate && /^\d{4}-\d{2}-\d{2}$/.test(raw.startDate)) ? raw.startDate : todayStr;
+        var endDate = (raw.endDate && /^\d{4}-\d{2}-\d{2}$/.test(raw.endDate) && raw.endDate >= startDate) ? raw.endDate : startDate;
+
+        var itineraries = Array.isArray(raw.itineraries) ? raw.itineraries.map(function (it) {
+          var cat = ITINERARY_CATS[it.category] ? it.category : 'sightseeing';
+          return {
+            id: uid(),
+            dayIndex: Math.max(0, Number(it.dayIndex) || 0),
+            time: String(it.time || '10:00').trim(),
+            category: cat,
+            place: String(it.place || '일정').trim(),
+            memo: String(it.memo || '').trim(),
+            transit: String(it.transit || '').trim(),
+            done: Boolean(it.done)
+          };
+        }) : [];
+
+        var bookings = Array.isArray(raw.bookings) ? raw.bookings.map(function (b) {
+          var cat = BOOKING_CATS[b.category] ? b.category : 'tour';
+          return {
+            id: uid(),
+            category: cat,
+            title: String(b.title || '예약').trim(),
+            code: String(b.code || '').trim(),
+            memo: String(b.memo || '').trim(),
+            address: String(b.address || '').trim(),
+            outFlightNo: String(b.outFlightNo || '').trim(),
+            outDate: b.outDate || '',
+            outDepTime: b.outDepTime || '',
+            outArrTime: b.outArrTime || '',
+            outRoute: String(b.outRoute || '').trim(),
+            inFlightNo: String(b.inFlightNo || '').trim(),
+            inDate: b.inDate || '',
+            inDepTime: b.inDepTime || '',
+            inArrTime: b.inArrTime || '',
+            inRoute: String(b.inRoute || '').trim(),
+            checkInDate: b.checkInDate || (cat === 'stay' ? startDate : ''),
+            checkInTime: b.checkInTime || (cat === 'stay' ? '15:00' : ''),
+            checkOutDate: b.checkOutDate || (cat === 'stay' ? endDate : ''),
+            checkOutTime: b.checkOutTime || (cat === 'stay' ? '11:00' : ''),
+            date: b.date || startDate,
+            depTime: b.depTime || '',
+            arrTime: b.arrTime || '',
+            route: String(b.route || '').trim(),
+            time: b.time || '',
+            image: '',
+            syncToItinerary: b.syncToItinerary === true
+          };
+        }) : [];
+
+        var expenses = Array.isArray(raw.expenses) ? raw.expenses.map(function (ex) {
+          var cat = EXPENSE_CATS[ex.category] ? ex.category : 'etc';
+          return {
+            id: uid(),
+            dayIndex: Math.max(0, Number(ex.dayIndex) || 0),
+            title: String(ex.title || '지출').trim(),
+            category: cat,
+            method: ex.method === 'cash' ? 'cash' : 'card',
+            localAmount: Number(ex.localAmount) || 0,
+            krwAmount: Math.round(Number(ex.krwAmount) || 0)
+          };
+        }) : [];
+
+        var packing = Array.isArray(raw.packing) ? raw.packing.map(function (p) {
+          var cat = PACKING_CATS[p.category] ? p.category : 'essential';
+          return {
+            id: uid(),
+            category: cat,
+            name: String(p.name || '준비물').trim(),
+            checked: Boolean(p.checked)
+          };
+        }) : [];
+
+        var newTrip = {
+          id: uid(),
+          title: String(raw.title || '새 여행 계획').trim(),
+          destination: String(raw.destination || '').trim(),
+          coverType: 'preset',
+          coverPreset: 'theme-sig',
+          coverImage: '',
+          startDate: startDate,
+          endDate: endDate,
+          currency: String(raw.currency || 'KRW').trim().toUpperCase(),
+          exchangeRate: Number(raw.exchangeRate) || 1,
+          budget: Math.round(Number(raw.budget) || 0),
+          itineraries: itineraries,
+          expenses: expenses,
+          bookings: bookings,
+          packing: packing
+        };
+
+        newTrip.bookings.forEach(function (b) {
+          if (b.syncToItinerary) syncBookingToItinerary(newTrip, b);
+        });
+        sortItineraries(newTrip);
+        return newTrip;
+      }
+
+      function openAiImportModal() {
+        openModal(
+          '<div class="modal-header"><span class="modal-title">✨ 제미나이 여행 계획 가져오기</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
+          '<div class="form-section-box">' +
+            '<div class="form-section-title">1단계. 제미나이 변환용 프롬프트 복사</div>' +
+            '<p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">여행 계획을 짠 제미나이 대화창에 아래 프롬프트를 붙여넣어 JSON 코드를 받아오세요.</p>' +
+            '<button type="button" class="btn btn-secondary" style="width:100%;" data-action="copy-ai-prompt">📋 변환 프롬프트 복사하기</button>' +
+          '</div>' +
+          '<form id="form-ai-import">' +
+            '<div class="form-group">' +
+              '<label class="form-label">2단계. 제미나이가 준 JSON 코드 붙여넣기</label>' +
+              '<textarea class="form-textarea" id="ai-import-textarea" rows="7" placeholder="{ &quot;title&quot;: &quot;...&quot;, &quot;itineraries&quot;: [ ... ] }" required></textarea>' +
+              '<div style="font-size:11px; color:var(--text-muted); margin-top:5px;">기존에 저장된 여행은 유지되며 새 여행으로 추가됩니다.</div>' +
+            '</div>' +
+            '<div class="modal-footer">' +
+              '<button type="button" class="btn btn-outline" data-action="close-modal">취소</button>' +
+              '<button type="submit" class="btn btn-primary">새 여행으로 추가</button>' +
+            '</div>' +
+          '</form>'
+        );
+
+        document.getElementById('form-ai-import').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var rawText = String(document.getElementById('ai-import-textarea').value || '').trim();
+          if (!rawText) return;
+
+          // 마크다운 코드 블록(```json ... ```) 자동 제거
+          var cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+          var firstBrace = cleaned.indexOf('{');
+          var lastBrace = cleaned.lastIndexOf('}');
+          if (firstBrace !== -1 && lastBrace > firstBrace) {
+            cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+          }
+
+          try {
+            var parsed = JSON.parse(cleaned);
+            var tripData = (parsed && Array.isArray(parsed.trips) && parsed.trips.length > 0) ? parsed.trips[0] : parsed;
+            if (!tripData || typeof tripData !== 'object') throw new Error('invalid');
+
+            var newTrip = normalizeImportedTrip(tripData);
+            state.trips.push(newTrip);
+            state.activeTripId = newTrip.id;
+            state.selectedDayIndex = 0;
+            state.activeTab = 'home';
+
+            await persistState();
+            closeModal();
+            renderApp();
+            showToast('"' + newTrip.title + '" 여행이 추가되었습니다!');
+          } catch (err) {
+            showToast('JSON 형식이 올바르지 않습니다. 전체 코드를 다시 복사해 주세요.');
+          }
+        });
+      }
+
       /* ==========================================================================
          9. 인쇄 / PDF 및 JSON 백업·복원
          ========================================================================== */
@@ -3549,6 +3751,12 @@
               break;
             case 'import-json':
               document.getElementById('json-import-input').click();
+              break;
+            case 'open-ai-import':
+              openAiImportModal();
+              break;
+            case 'copy-ai-prompt':
+              copyText(AI_IMPORT_PROMPT);
               break;
           }
         });
