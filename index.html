@@ -1020,6 +1020,35 @@
       background-color: var(--text-light);
     }
 
+
+    .modal-map-search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .modal-map-search-row .form-input {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    #modal-picker-map {
+      width: 100%;
+      height: 190px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-tint);
+      background-color: var(--surface-alt);
+      margin-bottom: 8px;
+      z-index: 1;
+    }
+
+    .modal-map-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
     .leaflet-popup-content {
       margin: 10px 12px;
       font-family: inherit;
@@ -1946,19 +1975,29 @@
         { id: 'midnight', name: '미드나잇 골드', sub: '시크한 네이비 & 골드',   color: '#1E293B', dark: '#0F172A', soft: '#FEF3C7' }
       ];
 
+      function svgToInlineStyle(svg, fallbackColor) {
+        var uri;
+        try {
+          uri = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+        } catch (e) {
+          uri = 'data:image/svg+xml,' + encodeURIComponent(svg);
+        }
+        return 'background-color:' + (fallbackColor || '#1D4ED8') + ';background-image:url(\'' + uri + '\');';
+      }
+
       function buildThemeSignatureSvg(themeObj) {
         var p = themeObj ? themeObj.color : '#1D4ED8';
         var d = themeObj ? themeObj.dark : '#1E3A8A';
         var s = themeObj ? themeObj.soft : '#DBEAFE';
         var svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">' +
             '<rect width="600" height="320" fill="' + p + '"/>' +
             '<circle cx="490" cy="80" r="110" fill="' + d + '"/>' +
             '<circle cx="490" cy="80" r="54" fill="' + s + '" opacity="0.28"/>' +
             '<rect x="-20" y="210" width="320" height="140" rx="28" fill="' + d + '" opacity="0.65"/>' +
             '<circle cx="110" cy="95" r="24" fill="' + s + '" opacity="0.35"/>' +
           '</svg>';
-        return 'url(\'data:image/svg+xml,' + encodeURIComponent(svg) + '\')';
+        return svgToInlineStyle(svg, p);
       }
 
       var COVER_PRESETS = [
@@ -1966,32 +2005,32 @@
         {
           id: 'city-skyline',
           name: '도시 스카이라인',
-          bg: 'url(\'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1E293B"/><circle cx="470" cy="85" r="46" fill="#F59E0B"/><rect x="30" y="170" width="54" height="150" fill="#0F172A"/><rect x="96" y="125" width="64" height="195" fill="#334155"/><rect x="172" y="185" width="48" height="135" fill="#0F172A"/><rect x="232" y="100" width="76" height="220" fill="#0F172A"/><rect x="320" y="150" width="58" height="170" fill="#334155"/><rect x="392" y="118" width="68" height="202" fill="#0F172A"/><rect x="474" y="165" width="96" height="155" fill="#334155"/><rect x="252" y="124" width="12" height="14" fill="#FDE047"/><rect x="276" y="124" width="12" height="14" fill="#FDE047"/><rect x="414" y="142" width="12" height="14" fill="#38BDF8"/><rect x="434" y="142" width="12" height="14" fill="#38BDF8"/></svg>') + '\')'
+          style: svgToInlineStyle('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1E293B"/><circle cx="470" cy="85" r="46" fill="#F59E0B"/><rect x="30" y="170" width="54" height="150" fill="#0F172A"/><rect x="96" y="125" width="64" height="195" fill="#334155"/><rect x="172" y="185" width="48" height="135" fill="#0F172A"/><rect x="232" y="100" width="76" height="220" fill="#0F172A"/><rect x="320" y="150" width="58" height="170" fill="#334155"/><rect x="392" y="118" width="68" height="202" fill="#0F172A"/><rect x="474" y="165" width="96" height="155" fill="#334155"/><rect x="252" y="124" width="12" height="14" fill="#FDE047"/><rect x="276" y="124" width="12" height="14" fill="#FDE047"/><rect x="414" y="142" width="12" height="14" fill="#38BDF8"/><rect x="434" y="142" width="12" height="14" fill="#38BDF8"/></svg>', '#1E293B')
         },
         {
           id: 'ocean-island',
           name: '바다와 섬',
-          bg: 'url(\'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#0284C7"/><circle cx="475" cy="78" r="40" fill="#FEF08A"/><path d="M90 215 Q 200 135 310 215 Z" fill="#059669"/><path d="M230 215 Q 320 155 410 215 Z" fill="#047857"/><rect x="0" y="215" width="600" height="105" fill="#0369A1"/><rect x="0" y="255" width="600" height="65" fill="#075985"/><rect x="70" y="236" width="110" height="6" rx="3" fill="#38BDF8"/><rect x="360" y="274" width="140" height="6" rx="3" fill="#38BDF8"/></svg>') + '\')'
+          style: svgToInlineStyle('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><rect width="600" height="320" fill="#0284C7"/><circle cx="475" cy="78" r="40" fill="#FEF08A"/><path d="M90 215 Q 200 135 310 215 Z" fill="#059669"/><path d="M230 215 Q 320 155 410 215 Z" fill="#047857"/><rect x="0" y="215" width="600" height="105" fill="#0369A1"/><rect x="0" y="255" width="600" height="65" fill="#075985"/><rect x="70" y="236" width="110" height="6" rx="3" fill="#38BDF8"/><rect x="360" y="274" width="140" height="6" rx="3" fill="#38BDF8"/></svg>', '#0284C7')
         },
         {
           id: 'mountain-ridge',
           name: '산과 능선',
-          bg: 'url(\'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#C2410C"/><circle cx="300" cy="118" r="52" fill="#FED7AA"/><polygon points="-30,320 165,130 350,320" fill="#7C2D12"/><polygon points="180,320 395,105 620,320" fill="#431407"/><polygon points="395,105 348,152 395,142 442,152" fill="#FFF7ED"/></svg>') + '\')'
+          style: svgToInlineStyle('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><rect width="600" height="320" fill="#C2410C"/><circle cx="300" cy="118" r="52" fill="#FED7AA"/><polygon points="-30,320 165,130 350,320" fill="#7C2D12"/><polygon points="180,320 395,105 620,320" fill="#431407"/><polygon points="395,105 348,152 395,142 442,152" fill="#FFF7ED"/></svg>', '#C2410C')
         },
         {
           id: 'airport-plane',
           name: '공항과 비행기',
-          bg: 'url(\'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1D4ED8"/><circle cx="110" cy="255" r="70" fill="#3B82F6"/><circle cx="510" cy="70" r="85" fill="#1E40AF"/><path d="M60 240 Q 260 170 465 100" fill="none" stroke="#BFDBFE" stroke-width="4" stroke-dasharray="10 10"/><polygon points="488,92 435,95 452,112 444,132" fill="#FFFFFF"/><rect x="0" y="270" width="600" height="50" fill="#1E3A8A"/><rect x="40" y="292" width="44" height="6" rx="3" fill="#93C5FD"/><rect x="120" y="292" width="44" height="6" rx="3" fill="#93C5FD"/><rect x="200" y="292" width="44" height="6" rx="3" fill="#93C5FD"/></svg>') + '\')'
+          style: svgToInlineStyle('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1D4ED8"/><circle cx="110" cy="255" r="70" fill="#3B82F6"/><circle cx="510" cy="70" r="85" fill="#1E40AF"/><path d="M60 240 Q 260 170 465 100" fill="none" stroke="#BFDBFE" stroke-width="4" stroke-dasharray="10 10"/><polygon points="488,92 435,95 452,112 444,132" fill="#FFFFFF"/><rect x="0" y="270" width="600" height="50" fill="#1E3A8A"/><rect x="40" y="292" width="44" height="6" rx="3" fill="#93C5FD"/><rect x="120" y="292" width="44" height="6" rx="3" fill="#93C5FD"/><rect x="200" y="292" width="44" height="6" rx="3" fill="#93C5FD"/></svg>', '#1D4ED8')
         },
         {
           id: 'night-moon',
           name: '야경과 달',
-          bg: 'url(\'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1E1B4B"/><path d="M465 55 A 42 42 0 1 0 510 112 A 34 34 0 1 1 465 55 Z" fill="#FEF08A"/><circle cx="110" cy="72" r="3" fill="#E0E7FF"/><circle cx="190" cy="110" r="2.5" fill="#E0E7FF"/><circle cx="290" cy="64" r="3.5" fill="#E0E7FF"/><circle cx="370" cy="120" r="2.5" fill="#E0E7FF"/><path d="M0 235 Q 150 185 300 235 T 600 225 L 600 320 L 0 320 Z" fill="#312E81"/><path d="M0 268 Q 180 230 360 268 T 600 260 L 600 320 L 0 320 Z" fill="#0F172A"/></svg>') + '\')'
+          style: svgToInlineStyle('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><rect width="600" height="320" fill="#1E1B4B"/><path d="M465 55 A 42 42 0 1 0 510 112 A 34 34 0 1 1 465 55 Z" fill="#FEF08A"/><circle cx="110" cy="72" r="3" fill="#E0E7FF"/><circle cx="190" cy="110" r="2.5" fill="#E0E7FF"/><circle cx="290" cy="64" r="3.5" fill="#E0E7FF"/><circle cx="370" cy="120" r="2.5" fill="#E0E7FF"/><path d="M0 235 Q 150 185 300 235 T 600 225 L 600 320 L 0 320 Z" fill="#312E81"/><path d="M0 268 Q 180 230 360 268 T 600 260 L 600 320 L 0 320 Z" fill="#0F172A"/></svg>', '#1E1B4B')
         },
         {
           id: 'boarding-pass',
           name: '클래식 보딩패스',
-          bg: 'url(\'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320"><rect width="600" height="320" fill="#18181B"/><rect x="24" y="24" width="552" height="272" rx="18" fill="none" stroke="#D97706" stroke-width="2"/><line x1="410" y1="24" x2="410" y2="296" stroke="#D97706" stroke-width="2" stroke-dasharray="8 8"/><circle cx="410" cy="24" r="14" fill="#18181B"/><circle cx="410" cy="296" r="14" fill="#18181B"/><rect x="442" y="64" width="96" height="12" rx="4" fill="#D97706"/><rect x="442" y="92" width="68" height="8" rx="4" fill="#52525B"/><rect x="442" y="196" width="8" height="56" fill="#F4F4F5"/><rect x="456" y="196" width="4" height="56" fill="#F4F4F5"/><rect x="466" y="196" width="12" height="56" fill="#F4F4F5"/><rect x="484" y="196" width="6" height="56" fill="#F4F4F5"/><rect x="496" y="196" width="10" height="56" fill="#F4F4F5"/></svg>') + '\')'
+          style: svgToInlineStyle('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><rect width="600" height="320" fill="#18181B"/><rect x="24" y="24" width="552" height="272" rx="18" fill="none" stroke="#D97706" stroke-width="2"/><line x1="410" y1="24" x2="410" y2="296" stroke="#D97706" stroke-width="2" stroke-dasharray="8 8"/><circle cx="410" cy="24" r="14" fill="#18181B"/><circle cx="410" cy="296" r="14" fill="#18181B"/><rect x="442" y="64" width="96" height="12" rx="4" fill="#D97706"/><rect x="442" y="92" width="68" height="8" rx="4" fill="#52525B"/><rect x="442" y="196" width="8" height="56" fill="#F4F4F5"/><rect x="456" y="196" width="4" height="56" fill="#F4F4F5"/><rect x="466" y="196" width="12" height="56" fill="#F4F4F5"/><rect x="484" y="196" width="6" height="56" fill="#F4F4F5"/><rect x="496" y="196" width="10" height="56" fill="#F4F4F5"/></svg>', '#18181B')
         }
       ];
 
@@ -2005,10 +2044,10 @@
         }
         var presetId = (trip && trip.coverPreset) || 'theme-sig';
         if (presetId === 'theme-sig') {
-          return 'background-image:' + buildThemeSignatureSvg(getCurrentThemeObj()) + ';';
+          return buildThemeSignatureSvg(getCurrentThemeObj());
         }
         var preset = COVER_PRESETS.find(function (p) { return p.id === presetId; });
-        return preset && preset.bg ? 'background-image:' + preset.bg + ';' : 'background-image:' + buildThemeSignatureSvg(getCurrentThemeObj()) + ';';
+        return preset && preset.style ? preset.style : buildThemeSignatureSvg(getCurrentThemeObj());
       }
 
       /* ==========================================================================
@@ -2539,7 +2578,9 @@
       /* --- 탭 2: 일정 (타임라인 & 동선 지도) --- */
       var activeLeafletMap = null;
       var activeMapMarkers = {};
+      var activeModalPickerMap = null;
       var mapRenderToken = 0;
+      var destBiasCache = {};
 
       function cleanPlaceForMap(place) {
         return String(place || '')
@@ -2554,6 +2595,16 @@
         return item.lat !== '' && item.lat !== null && item.lat !== undefined &&
                item.lng !== '' && item.lng !== null && item.lng !== undefined &&
                isFinite(lat) && isFinite(lng) && (lat !== 0 || lng !== 0);
+      }
+
+      function haversineKm(lat1, lng1, lat2, lng2) {
+        var R = 6371;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLng = (lng2 - lng1) * Math.PI / 180;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       }
 
       function buildGoogleMapsRouteUrl(dayItems, destination) {
@@ -2578,26 +2629,198 @@
         return url;
       }
 
-      async function geocodePlaceNominatim(place, destination) {
+      function extractSearchCandidates(place, destination) {
         var clean = cleanPlaceForMap(place);
-        if (!clean) return null;
-        var queries = [destination ? (clean + ' ' + destination) : clean];
-        if (destination) queries.push(clean);
+        if (!clean) return [];
 
-        for (var i = 0; i < queries.length; i++) {
-          try {
-            var res = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(queries[i]), {
-              headers: { 'Accept': 'application/json' }
-            });
-            if (!res.ok) continue;
-            var arr = await res.json();
-            if (Array.isArray(arr) && arr.length > 0) {
-              var lat = parseFloat(arr[0].lat);
-              var lng = parseFloat(arr[0].lon);
-              if (isFinite(lat) && isFinite(lng)) return { lat: lat, lng: lng };
-            }
-          } catch (e) {}
+        var dest = String(destination || '').trim();
+        var destShort = dest.split(/[,·\/\s]+/).filter(Boolean)[0] || '';
+        var list = [];
+        var seen = {};
+
+        function pushQuery(q) {
+          var s = String(q || '').replace(/\s+/g, ' ').trim();
+          if (s.length < 2) return;
+          var key = s.toLowerCase();
+          if (!seen[key]) {
+            seen[key] = true;
+            list.push(s);
+          }
         }
+
+        // 1. 괄호 안 현지어/고유명사 우선 추출 (예: 제2시장 산허루러우판 (山河魯肉飯) -> 山河魯肉飯)
+        var parenMatches = clean.match(/\(([^)]+)\)/g) || [];
+        parenMatches.forEach(function (m) {
+          var inner = m.slice(1, -1).trim();
+          if (inner.length >= 2) {
+            if (destShort) pushQuery(inner + ' ' + destShort);
+            pushQuery(inner);
+          }
+        });
+
+        // 2. 괄호 제거 후 행동/설명 문구 정리
+        var noParen = clean.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+        var actionStripped = noParen
+          .replace(/\s*(?:도착|출발|이동|체크인|체크아웃|점심|저녁|아침|조식|브런치|식사|야식|산책|구경|투어|방문|쇼핑|휴식|탑승|하차)(?:\s+및\s+.*)?$/g, '')
+          .replace(/\s*및\s+.*$/g, '')
+          .trim();
+
+        if (actionStripped) {
+          if (destShort && actionStripped.indexOf(destShort) === -1) {
+            pushQuery(actionStripped + ' ' + destShort);
+          }
+          pushQuery(actionStripped);
+        }
+
+        // 3. '&', '/', '→' 등으로 나뉜 경우 첫 핵심 장소명 추출
+        var firstPart = (actionStripped || noParen).split(/\s*(?:&|\/|→|->|\+|·)\s*/)[0].trim();
+        if (firstPart && firstPart !== actionStripped) {
+          if (destShort && firstPart.indexOf(destShort) === -1) {
+            pushQuery(firstPart + ' ' + destShort);
+          }
+          pushQuery(firstPart);
+        }
+
+        // 4. 원문 + 목적지 폴백
+        if (noParen) {
+          if (dest) pushQuery(noParen + ' ' + dest);
+          pushQuery(noParen);
+        }
+
+        return list.slice(0, 6);
+      }
+
+      async function searchPhoton(query, bias, maxDistKm) {
+        try {
+          var url = 'https://photon.komoot.io/api/?limit=5&q=' + encodeURIComponent(query);
+          if (bias && isFinite(bias.lat) && isFinite(bias.lng)) {
+            url += '&lat=' + bias.lat.toFixed(4) + '&lon=' + bias.lng.toFixed(4);
+          }
+          var res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+          if (!res.ok) return null;
+          var data = await res.json();
+          var features = (data && Array.isArray(data.features)) ? data.features : [];
+          if (!features.length) return null;
+
+          var best = null;
+          var bestDist = Infinity;
+          for (var i = 0; i < features.length; i++) {
+            var coords = features[i] && features[i].geometry && features[i].geometry.coordinates;
+            if (!coords || coords.length < 2) continue;
+            var lng = Number(coords[0]);
+            var lat = Number(coords[1]);
+            if (!isFinite(lat) || !isFinite(lng)) continue;
+
+            if (bias && isFinite(bias.lat) && isFinite(bias.lng)) {
+              var d = haversineKm(bias.lat, bias.lng, lat, lng);
+              if (d <= (maxDistKm || 220) && d < bestDist) {
+                bestDist = d;
+                best = { lat: lat, lng: lng };
+              }
+            } else {
+              return { lat: lat, lng: lng };
+            }
+          }
+          return best;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function searchNominatim(query, bias, maxDistKm) {
+        try {
+          var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=5&q=' + encodeURIComponent(query);
+          if (bias && isFinite(bias.lat) && isFinite(bias.lng)) {
+            var d = 1.6;
+            url += '&viewbox=' + (bias.lng - d).toFixed(4) + ',' + (bias.lat + d).toFixed(4) + ',' +
+                   (bias.lng + d).toFixed(4) + ',' + (bias.lat - d).toFixed(4);
+          }
+          var res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+          if (!res.ok) return null;
+          var arr = await res.json();
+          if (!Array.isArray(arr) || !arr.length) return null;
+
+          var best = null;
+          var bestDist = Infinity;
+          for (var i = 0; i < arr.length; i++) {
+            var lat = parseFloat(arr[i].lat);
+            var lng = parseFloat(arr[i].lon);
+            if (!isFinite(lat) || !isFinite(lng)) continue;
+
+            if (bias && isFinite(bias.lat) && isFinite(bias.lng)) {
+              var dist = haversineKm(bias.lat, bias.lng, lat, lng);
+              if (dist <= (maxDistKm || 220) && dist < bestDist) {
+                bestDist = dist;
+                best = { lat: lat, lng: lng };
+              }
+            } else {
+              return { lat: lat, lng: lng };
+            }
+          }
+          return best;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function getDestinationBias(trip) {
+        if (!trip) return null;
+        var dest = String(trip.destination || '').trim();
+        if (dest) {
+          if (destBiasCache[dest] !== undefined) return destBiasCache[dest];
+          var found = await searchPhoton(dest, null);
+          if (!found) found = await searchNominatim(dest, null);
+          if (found) {
+            destBiasCache[dest] = found;
+            return found;
+          }
+          // 쉼표나 공백 앞 첫 도시명으로 재시도
+          var firstCity = dest.split(/[,·\/\s]+/).filter(Boolean)[0];
+          if (firstCity && firstCity !== dest) {
+            found = await searchPhoton(firstCity, null);
+            if (!found) found = await searchNominatim(firstCity, null);
+            if (found) {
+              destBiasCache[dest] = found;
+              return found;
+            }
+          }
+          destBiasCache[dest] = null;
+        }
+        // 목적지 검색 실패 시 이미 좌표가 있는 일정 중 첫 번째를 기준점으로 활용
+        var existing = (trip.itineraries || []).find(function (it) { return hasValidCoords(it); });
+        if (existing) return { lat: Number(existing.lat), lng: Number(existing.lng) };
+        return null;
+      }
+
+      async function geocodePlaceSmart(place, destination, bias) {
+        var candidates = extractSearchCandidates(place, destination);
+        if (!candidates.length) return null;
+
+        // 1차: Photon API (빠르고 다국어/부분일치에 강함)
+        for (var i = 0; i < candidates.length; i++) {
+          var res = await searchPhoton(candidates[i], bias, 220);
+          if (res) return res;
+          if (i < candidates.length - 1) {
+            await new Promise(function (r) { setTimeout(r, 120); });
+          }
+        }
+
+        // 2차: Nominatim API (상위 3개 후보만 정밀 조회)
+        var nomLimit = Math.min(3, candidates.length);
+        for (var j = 0; j < nomLimit; j++) {
+          var nRes = await searchNominatim(candidates[j], bias, 220);
+          if (nRes) return nRes;
+          if (j < nomLimit - 1) {
+            await new Promise(function (r) { setTimeout(r, 450); });
+          }
+        }
+
+        // 3차: 목적지 거리 제한 없이 Photon 1회 최후 시도 (광역 이동/타 도시 일정 대응)
+        if (bias && candidates.length) {
+          var wideRes = await searchPhoton(candidates[0], null);
+          if (wideRes) return wideRes;
+        }
+
         return null;
       }
 
@@ -2610,16 +2833,23 @@
         activeMapMarkers = {};
       }
 
+      function destroyModalPickerMap() {
+        if (activeModalPickerMap) {
+          try { activeModalPickerMap.remove(); } catch (e) {}
+          activeModalPickerMap = null;
+        }
+      }
+
       function initItineraryRouteMap(trip, dayItems) {
         destroyRouteMap();
         var myToken = mapRenderToken;
         var mapEl = document.getElementById('itinerary-route-map');
-        var statusEl = document.getElementById('route-map-status');
+        var statusTextEl = document.getElementById('route-map-status-text');
         if (!mapEl) return;
 
         if (typeof window.L === 'undefined') {
           mapEl.innerHTML = '<div style="height:100%; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; color:var(--text-muted); font-size:13px;">지도를 불러올 수 없습니다.<br>인터넷 연결을 확인하거나 상단의 \'구글 전체 동선\' 버튼을 이용해 주세요.</div>';
-          if (statusEl) statusEl.textContent = '오프라인 상태이거나 지도 라이브러리를 불러오지 못했습니다.';
+          if (statusTextEl) statusTextEl.textContent = '오프라인 상태이거나 지도 라이브러리를 불러오지 못했습니다.';
           return;
         }
 
@@ -2635,7 +2865,7 @@
         var layerGroup = window.L.layerGroup().addTo(map);
         var polyline = null;
 
-        function redrawPins() {
+        function redrawPins(fallbackCenter) {
           if (myToken !== mapRenderToken || !activeLeafletMap) return;
           layerGroup.clearLayers();
           activeMapMarkers = {};
@@ -2685,50 +2915,57 @@
           }
 
           if (latlngs.length === 1) {
-            map.setView(latlngs[0], 15);
+            map.setView(latlngs[0], 14);
           } else if (latlngs.length >= 2) {
             map.fitBounds(window.L.latLngBounds(latlngs), { padding: [36, 36], maxZoom: 16 });
+          } else if (fallbackCenter) {
+            map.setView([fallbackCenter.lat, fallbackCenter.lng], 12);
           } else {
             map.setView([37.5665, 126.9780], 11);
           }
         }
 
-        redrawPins();
+        redrawPins(null);
 
         var missing = dayItems.filter(function (it) { return !hasValidCoords(it); });
         if (!missing.length) {
-          if (statusEl) statusEl.textContent = '총 ' + dayItems.length + '개 장소가 지도에 표시되었습니다. 핀을 눌러 상세 정보를 확인하세요.';
+          if (statusTextEl) statusTextEl.textContent = '총 ' + dayItems.length + '개 장소가 지도에 표시되었습니다.';
           return;
         }
 
         (async function () {
+          if (statusTextEl) statusTextEl.textContent = '목적지 기준 좌표 확인 중...';
+          var bias = await getDestinationBias(trip);
+          if (myToken !== mapRenderToken) return;
+          if (bias) redrawPins(bias);
+
           var foundAny = false;
           var stillMissing = [];
           for (var i = 0; i < missing.length; i++) {
             if (myToken !== mapRenderToken) return;
-            if (statusEl) statusEl.textContent = '장소 위치 찾는 중... (' + (i + 1) + '/' + missing.length + ')';
+            if (statusTextEl) statusTextEl.textContent = '장소 위치 찾는 중... (' + (i + 1) + '/' + missing.length + ')';
             var it = missing[i];
-            var coords = await geocodePlaceNominatim(it.place, trip.destination);
+            var coords = await geocodePlaceSmart(it.place, trip.destination, bias);
             if (myToken !== mapRenderToken) return;
             if (coords) {
               it.lat = coords.lat;
               it.lng = coords.lng;
               foundAny = true;
-              redrawPins();
+              redrawPins(bias);
             } else {
               stillMissing.push(it.place);
             }
             if (i < missing.length - 1) {
-              await new Promise(function (r) { setTimeout(r, 450); });
+              await new Promise(function (r) { setTimeout(r, 250); });
             }
           }
           if (myToken !== mapRenderToken) return;
           if (foundAny) await persistState();
-          if (statusEl) {
+          if (statusTextEl) {
             if (stillMissing.length) {
-              statusEl.textContent = '일부 장소(' + stillMissing.length + '곳)는 자동 위치를 찾지 못했습니다. 수정(✎)에서 좌표를 넣거나 구글 지도를 이용해 주세요.';
+              statusTextEl.textContent = stillMissing.length + '곳은 위치를 못 찾았습니다. 아래 목록의 ✎ 버튼으로 직접 핀을 찍어 주세요.';
             } else {
-              statusEl.textContent = '총 ' + dayItems.length + '개 장소의 동선이 지도에 표시되었습니다.';
+              statusTextEl.textContent = '총 ' + dayItems.length + '개 장소의 동선이 지도에 표시되었습니다.';
             }
           }
         })();
@@ -2772,7 +3009,10 @@
           html +=
             '<div class="route-map-card">' +
               '<div id="itinerary-route-map"></div>' +
-              '<div class="route-map-status" id="route-map-status">지도를 불러오는 중...</div>' +
+              '<div class="route-map-status">' +
+                '<span id="route-map-status-text" style="flex:1; min-width:160px;">지도를 불러오는 중...</span>' +
+                '<button type="button" class="btn btn-sm btn-outline" data-action="regeocode-day" style="flex-shrink:0;">🔄 위치 다시 찾기</button>' +
+              '</div>' +
             '</div>' +
             '<div class="route-stop-list">';
 
@@ -2788,7 +3028,10 @@
                     '<div style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(item.place) + '</div>' +
                   '</div>' +
                 '</div>' +
-                '<a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-stop="1" style="flex-shrink:0;">지도</a>' +
+                '<div style="display:flex; gap:5px; flex-shrink:0;">' +
+                  '<button type="button" class="btn-icon" data-action="edit-itinerary" data-id="' + escapeHtml(item.id) + '" title="위치·일정 수정">✎</button>' +
+                  '<a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-stop="1">지도</a>' +
+                '</div>' +
               '</div>';
           });
           html += '</div>';
@@ -3116,6 +3359,7 @@
       }
 
       function closeModal() {
+        destroyModalPickerMap();
         document.getElementById('modal-backdrop').classList.remove('open');
       }
 
@@ -3164,7 +3408,7 @@
         var curPreset = trip.coverType === 'image' ? '' : (trip.coverPreset || 'theme-sig');
         var sigBg = buildThemeSignatureSvg(getCurrentThemeObj());
         var presetsHtml = COVER_PRESETS.map(function (p) {
-          var styleBg = p.dynamic ? 'background-image:' + sigBg + ';' : 'background-image:' + p.bg + ';';
+          var styleBg = p.dynamic ? sigBg : p.style;
           return '<button type="button" class="cover-preset-btn ' + (curPreset === p.id ? 'active' : '') + '" style="' + styleBg + '" data-action="select-cover-preset" data-preset="' + p.id + '">' + p.name + '</button>';
         }).join('');
 
@@ -3389,6 +3633,9 @@
           return '<option value="' + k + '" ' + (item && item.category === k ? 'selected' : '') + '>' + ITINERARY_CATS[k].icon + ' ' + ITINERARY_CATS[k].label + '</option>';
         }).join('');
 
+        var initLat = item && hasValidCoords(item) ? String(item.lat) : '';
+        var initLng = item && hasValidCoords(item) ? String(item.lng) : '';
+
         openModal(
           '<div class="modal-header"><span class="modal-title">' + (item ? '일정 수정' : 'Day ' + (state.selectedDayIndex + 1) + ' 일정 추가') + '</span><button type="button" class="btn-icon" data-action="close-modal">✕</button></div>' +
           '<form id="form-itinerary">' +
@@ -3396,16 +3643,106 @@
               '<div class="form-group"><label class="form-label">시간</label><input type="time" class="form-input" name="time" value="' + escapeHtml(item ? item.time : '10:00') + '" required></div>' +
               '<div class="form-group"><label class="form-label">카테고리</label><select class="form-select" name="category">' + catOptions + '</select></div>' +
             '</div>' +
-            '<div class="form-group"><label class="form-label">장소명</label><input type="text" class="form-input" name="place" placeholder="예: 시부야 스카이" value="' + escapeHtml(item ? item.place : '') + '" required></div>' +
+            '<div class="form-group"><label class="form-label">장소명</label><input type="text" class="form-input" name="place" id="itin-place-input" placeholder="예: 시부야 스카이" value="' + escapeHtml(item ? item.place : '') + '" required></div>' +
             '<div class="form-group"><label class="form-label">다음 장소 이동 수단·시간 (선택)</label><input type="text" class="form-input" name="transit" placeholder="예: 도보 10분" value="' + escapeHtml(item ? item.transit : '') + '"></div>' +
             '<div class="form-group"><label class="form-label">메모 (선택)</label><textarea class="form-textarea" name="memo" rows="2">' + escapeHtml(item ? item.memo : '') + '</textarea></div>' +
-            '<div class="form-row">' +
-              '<div class="form-group"><label class="form-label">위도 lat (선택·지도용)</label><input type="number" step="any" class="form-input" name="lat" placeholder="비우면 자동검색" value="' + escapeHtml(item && hasValidCoords(item) ? item.lat : '') + '"></div>' +
-              '<div class="form-group"><label class="form-label">경도 lng (선택·지도용)</label><input type="number" step="any" class="form-input" name="lng" placeholder="비우면 자동검색" value="' + escapeHtml(item && hasValidCoords(item) ? item.lng : '') + '"></div>' +
+            '<div class="form-section-box">' +
+              '<div class="form-section-title">📍 동선 지도 위치 지정 (검색 또는 지도 탭)</div>' +
+              '<div class="modal-map-search-row">' +
+                '<input type="text" class="form-input" id="modal-map-query" placeholder="현지어·짧은 장소명으로 검색 (예: 山河魯肉飯)" value="' + escapeHtml(item ? cleanPlaceForMap(item.place) : '') + '">' +
+                '<button type="button" class="btn btn-sm btn-primary" id="btn-modal-map-search" style="flex-shrink:0;">위치 찾기</button>' +
+              '</div>' +
+              '<div id="modal-picker-map"></div>' +
+              '<div class="modal-map-hint" id="modal-map-hint">지도를 탭하면 핀이 해당 위치로 이동합니다.</div>' +
+              '<div class="form-row">' +
+                '<div class="form-group" style="margin-bottom:0;"><label class="form-label">위도 (lat)</label><input type="number" step="any" class="form-input" name="lat" id="itin-lat-input" placeholder="자동" value="' + escapeHtml(initLat) + '"></div>' +
+                '<div class="form-group" style="margin-bottom:0;"><label class="form-label">경도 (lng)</label><input type="number" step="any" class="form-input" name="lng" id="itin-lng-input" placeholder="자동" value="' + escapeHtml(initLng) + '"></div>' +
+              '</div>' +
             '</div>' +
             '<div class="modal-footer"><button type="button" class="btn btn-outline" data-action="close-modal">취소</button><button type="submit" class="btn btn-primary">저장</button></div>' +
           '</form>'
         );
+
+        var latInput = document.getElementById('itin-lat-input');
+        var lngInput = document.getElementById('itin-lng-input');
+        var queryInput = document.getElementById('modal-map-query');
+        var searchBtn = document.getElementById('btn-modal-map-search');
+        var hintEl = document.getElementById('modal-map-hint');
+        var pickerMarker = null;
+
+        function setPickerCoords(lat, lng, zoomLevel) {
+          latInput.value = Number(lat).toFixed(6);
+          lngInput.value = Number(lng).toFixed(6);
+          if (activeModalPickerMap && typeof window.L !== 'undefined') {
+            if (!pickerMarker) {
+              pickerMarker = window.L.marker([lat, lng]).addTo(activeModalPickerMap);
+            } else {
+              pickerMarker.setLatLng([lat, lng]);
+            }
+            activeModalPickerMap.setView([lat, lng], zoomLevel || Math.max(activeModalPickerMap.getZoom(), 15));
+          }
+        }
+
+        // 미니 지도 초기화
+        setTimeout(async function () {
+          destroyModalPickerMap();
+          var mapDiv = document.getElementById('modal-picker-map');
+          if (!mapDiv || typeof window.L === 'undefined') {
+            if (mapDiv) mapDiv.innerHTML = '<div style="height:100%; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted);">오프라인 상태에서는 지도를 표시할 수 없습니다.</div>';
+            return;
+          }
+
+          var startCenter = [37.5665, 126.9780];
+          var startZoom = 12;
+          if (initLat && initLng) {
+            startCenter = [Number(initLat), Number(initLng)];
+            startZoom = 15;
+          } else {
+            var bias = await getDestinationBias(trip);
+            if (!document.getElementById('modal-picker-map')) return;
+            if (bias) startCenter = [bias.lat, bias.lng];
+          }
+
+          var pMap = window.L.map(mapDiv, { zoomControl: true, scrollWheelZoom: false }).setView(startCenter, startZoom);
+          activeModalPickerMap = pMap;
+          window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+          }).addTo(pMap);
+
+          if (initLat && initLng) {
+            pickerMarker = window.L.marker([Number(initLat), Number(initLng)]).addTo(pMap);
+          }
+
+          pMap.on('click', function (ev) {
+            setPickerCoords(ev.latlng.lat, ev.latlng.lng, pMap.getZoom());
+            if (hintEl) hintEl.textContent = '핀 위치가 지정되었습니다! 아래 저장 버튼을 눌러주세요.';
+          });
+        }, 40);
+
+        searchBtn.addEventListener('click', async function () {
+          var q = String(queryInput.value || document.getElementById('itin-place-input').value || '').trim();
+          if (!q) {
+            showToast('검색할 장소명을 입력해 주세요.');
+            return;
+          }
+          searchBtn.disabled = true;
+          searchBtn.textContent = '검색중...';
+          if (hintEl) hintEl.textContent = '"' + q + '" 위치를 찾는 중입니다...';
+          try {
+            var bias = await getDestinationBias(trip);
+            var coords = await geocodePlaceSmart(q, trip.destination, bias);
+            if (coords) {
+              setPickerCoords(coords.lat, coords.lng, 16);
+              if (hintEl) hintEl.textContent = '위치를 찾았습니다! 미세 조정이 필요하면 지도를 직접 탭하세요.';
+            } else {
+              if (hintEl) hintEl.textContent = '검색 결과가 없습니다. 현지어 이름이나 더 짧은 키워드로 검색하거나 지도를 직접 탭해 주세요.';
+            }
+          } finally {
+            searchBtn.disabled = false;
+            searchBtn.textContent = '위치 찾기';
+          }
+        });
 
         document.getElementById('form-itinerary').addEventListener('submit', async function (e) {
           e.preventDefault();
@@ -4017,6 +4354,18 @@
               state.itineraryViewMode = target.dataset.mode === 'map' ? 'map' : 'list';
               renderApp();
               break;
+            case 'regeocode-day': {
+              if (!trip) break;
+              var targetDayItems = (trip.itineraries || []).filter(function (i) { return i.dayIndex === state.selectedDayIndex; });
+              targetDayItems.forEach(function (it) {
+                it.lat = null;
+                it.lng = null;
+              });
+              await persistState();
+              renderApp();
+              showToast('현재 날짜의 위치를 새 엔진으로 다시 찾습니다.');
+              break;
+            }
             case 'focus-map-marker': {
               var mk = activeMapMarkers[target.dataset.id];
               if (mk && activeLeafletMap) {
