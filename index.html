@@ -2857,9 +2857,10 @@
         var map = window.L.map(mapEl, { zoomControl: true, scrollWheelZoom: false });
         activeLeafletMap = map;
 
-        window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '&copy; OpenStreetMap'
+        window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          subdomains: 'abcd',
+          maxZoom: 20,
+          attribution: '&copy; OpenStreetMap &copy; CARTO'
         }).addTo(map);
 
         var layerGroup = window.L.layerGroup().addTo(map);
@@ -3705,9 +3706,10 @@
 
           var pMap = window.L.map(mapDiv, { zoomControl: true, scrollWheelZoom: false }).setView(startCenter, startZoom);
           activeModalPickerMap = pMap;
-          window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap'
+          window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            subdomains: 'abcd',
+            maxZoom: 20,
+            attribution: '&copy; OpenStreetMap &copy; CARTO'
           }).addTo(pMap);
 
           if (initLat && initLng) {
@@ -4021,7 +4023,7 @@
         '  ]',
         '}',
         '',
-        '주의: dayIndex는 1일차가 0, 2일차가 1 순서로 넣어줘. 각 장소의 대략적인 위도(lat)·경도(lng)도 숫자로 함께 넣어주고, 모든 일정은 itineraries에 넣되 bookings의 syncToItinerary는 false로 해줘.'
+        '주의: dayIndex는 1일차가 0, 2일차가 1 순서로 넣어줘. 모든 일정의 정확한 위도(lat)·경도(lng)를 소수점 4자리 숫자로 빠짐없이 필수로 넣어줘(비우거나 null 금지). 해외 장소는 괄호 안에 현지 명칭도 함께 적고, 모든 일정은 itineraries에 넣되 bookings의 syncToItinerary는 false로 해줘.'
       ].join('\n');
 
       function normalizeImportedTrip(raw) {
